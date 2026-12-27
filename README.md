@@ -29,8 +29,8 @@ pickle-app-docs-poc/                 # → 저장소 alsrkdlqj/pickle-app-docs �
 |---|---:|---|
 | `SPEC.template.md` | 12,942 | `d240b8911ed0d4d926b88d28665887e666cd042ab49112744b40cbc0a04fa4e9` |
 | `s/onewon.md` | 42,069 | `87f7022667006a115d09b1665c45e2970315f21a5c2abd7599700f0df09c3a8f` |
-| `s/dca-simulator.md` | 14,547 | `52856c9fc4581633c245ae9a782c6a1e8f240a847d873ddd16f839527c2a550e` |
-| `manifest.json` | 2,099 | `c9d5225d94ed409db7c0de313f68cc046c955045cba38907ea684ea5454c4240` |
+| `s/dca-simulator.md` | 14,581 | `7eb0c44453baa969f3f2a42f19221d00f88096833bbe695bff0ff8d0bc09b457` |
+| `manifest.json` | 2,113 | `bbf41284e0b6306a72b33ade14c262f0993f20b925e20d7fcfc596dc6988e1aa` |
 | `snippet.html` | 3,392 | `52abbaa89e016b27196c97db6149d93985ebf03c13e519f6bdc11e47e29fbca2` |
 | `tools/verify.py` | 10,463 | `43eed8a305eb9b6d6d2d63a1b93f50ff15096300079316320cea84876d11b6d5` |
 
@@ -52,7 +52,7 @@ pickle-app-docs-poc/                 # → 저장소 alsrkdlqj/pickle-app-docs �
 - `AI Quick Reference (비서 전용 빠른 참조)`: 첫 H2 — 앱 한 줄 정체 / `? 설명` 응답 가이드 6줄 / 조회·주의할 상태 키·읽기·쓰기 금지선 / 자주 틀리는 엣지케이스·오해 포인트.
 
 ### `s/dca-simulator.md` — `돈 버는 절대 원칙 v1.3.0` (2026-12-27 병합)
-- Frontmatter: `slug: dca-simulator`, `version: "1.3.0"`, `store_status: in_review`(v1.2.0 스토어 출시 통과 · v1.3.0 초안 갱신 완료·제출 대기), `prompt_count: 3`, `storage_key_count: 3`.
+- Frontmatter: `slug: dca-simulator`, `version: "1.3.0"`, `store_status: published`(v1.2.0 2026-12-26 20:05 · v1.3.0 2026-12-26 20:42:55 스토어 심사 통과·정식 출시, 스토어 심사 결과 기준), `prompt_count: 3`, `storage_key_count: 3`.
 - 앱 데이터 키 3개(`dca_v1_cfg`·`dca_prices_extra_v1`·`dca_v1_import_batch`) + 표준 키 `pickle_meta_doc`. 첫 H2 `AI Quick Reference (비서 전용 빠른 참조)` 포함.
 
 ### `manifest.json` — 루트 인덱스 예시

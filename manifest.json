@@ -32,13 +32,13 @@
       "version": "1.3.0",
       "path": "s/dca-simulator.md",
       "url": "https://alsrkdlqj.github.io/pickle-app-docs/s/dca-simulator.md",
-      "sha256": "52856c9fc4581633c245ae9a782c6a1e8f240a847d873ddd16f839527c2a550e",
+      "sha256": "7eb0c44453baa969f3f2a42f19221d00f88096833bbe695bff0ff8d0bc09b457",
       "app_sha256": "13fb8198c809aba2ca5d117be12a1c4289ef9fcb2260d4bc999e6205c8645e86",
       "summary_1line": "2000~2026 SPY·QQQ·DIA 월별 종가 실데이터 기반 적립식 투자(DCA)·복리·위기 회복·투자 가이드 미니앱.",
       "storage_key_count": 3,
       "prompt_count": 3,
-      "status": "in_review",
-      "status_note": "v1.2.0 2026-12-26 20:05 스토어 출시 통과 · v1.3.0(842ebd1d) 초안 갱신 완료(제출 버튼 대기)",
+      "status": "published",
+      "status_note": "v1.2.0 2026-12-26 20:05 · v1.3.0 2026-12-26 20:42:55 스토어 심사 통과(정식 출시, 스토어 심사 결과 기준)",
       "updated_at": "2026-12-27"
     }
   ]
