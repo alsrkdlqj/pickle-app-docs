@@ -16,14 +16,14 @@
       "version": "1.3",
       "path": "s/onewon.md",
       "url": "https://alsrkdlqj.github.io/pickle-app-docs/s/onewon.md",
-      "sha256": "5a3a4f73105414b7c24ffd4075f03a5e97d9311a034faa049a118544669ceabf",
-      "app_sha256": "e27cdd332fc33a51bb42465fbb047735871f24936e648fad2329a6ec4d7ef427",
+      "sha256": "a336791fa5674295df6ba2b9663a3f7627a97f8f3c5a12e389c306ffc1ae289d",
+      "app_sha256": "f506f1a016e2175a3b91fd015d00f1af71d50d2c595d83ba13a93c918965b641",
       "summary_1line": "카드까지 1원도 안 틀리는 가계부 — 4탭(기록·내역 / 분석·리포트 / 자산·카드 / 예산·고정) 개편 + 지출 달력·빠른 입력·주차별 지출 추이 + 월급 명세서·경조사·부조·재무제표 4탭.",
       "storage_key_count": 29,
       "storage_key_note": "example-content.json 최상위 30키 = gb_v1_* 29 + pickle_meta_doc 1",
       "prompt_count": 6,
       "status": "published",
-      "status_note": "v1.2 2026-12-26 10:29 스토어 출시(published) · v1.3 검증 PASS·스토어 반영 대기",
+      "status_note": "v1.3 2026-12-27 16:35:59 스토어 정식 출시(published, 새 클린 앱 718d8ac4-e2ed-4acd-86cc-fecbc1526741 · 기존 v1.2 앱 4138a456 스토어 내림)",
       "updated_at": "2026-12-27"
     },
     {
@@ -49,13 +49,13 @@
       "version": "1.0",
       "path": "s/trip-maker.md",
       "url": "https://alsrkdlqj.github.io/pickle-app-docs/s/trip-maker.md",
-      "sha256": "380c435a570073f57bf6356711373b4d377021197e873cf91f74f94d9954b609",
-      "app_sha256": "e166ef412a04aa9574f547cbf5bc10feda088c1dd350989f36f031152955ded6",
+      "sha256": "826a62832325aefb4b8e62ff58e54f211d702b877b9c0dd2b52a0d6a999c4567",
+      "app_sha256": "7d1eab93dfc84526b713653d352c81b702d235b462a86dd8f8d81b2e27a27c26",
       "summary_1line": "출장·병원·모임 같은 하루 동선을 요약·가는길·식사·일정·오는길 5탭 예시로 보여 주고, 버튼 한 번으로 내 일정에 맞는 전용 동선 미니앱을 새로 뽑아 쓰는 기본 폼.",
       "storage_key_count": 9,
       "prompt_count": 6,
-      "status": "draft",
-      "status_note": "2026-12-27 초안 작성(pickle-app-doc/1). mini-app create·store-draft 미실행 상태",
+      "status": "published",
+      "status_note": "v1.0 2026-12-27 16:19:01 KST 스토어 정식 출시(published, 클린 앱 dd4ba4d4-de4a-4e7b-b69e-dfab27d9732c · 80,232 B · 수신 원본 e166ef41에 2행 주석 1줄 추가)",
       "updated_at": "2026-12-27"
     }
   ]

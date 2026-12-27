@@ -11,10 +11,15 @@ updated_at: 2026-12-27
 docs_url: https://alsrkdlqj.github.io/pickle-app-docs/s/trip-maker.md
 meta_key: pickle_meta_doc
 storage_keys: [pickle_meta_doc, trip_sample_chk_up_train, trip_sample_chk_subway, trip_sample_chk_meeting, trip_sample_chk_lunch, trip_sample_chk_return_go, trip_sample_chk_dinner, trip_sample_chk_down_train, trip_sample_route, trip_template_spec_v1]
-app_sha256: e166ef412a04aa9574f547cbf5bc10feda088c1dd350989f36f031152955ded6
+store_app_id: dd4ba4d4-de4a-4e7b-b69e-dfab27d9732c
+app_sha256: 7d1eab93dfc84526b713653d352c81b702d235b462a86dd8f8d81b2e27a27c26
+app_sha256_note: "출시 클린 빌드(2026-12-27 16:19:01 KST) — 수신 원본 e166ef412a04aa9574f547cbf5bc10feda088c1dd350989f36f031152955ded6의 2행에 <!-- trip-maker v1.0 clean build (2026-12-27) --> 주석 1줄만 추가"
+app_bytes: 80232
 storage_key_count: 9
 prompt_count: 6
-status: "draft"
+status: "published"
+store_status: published
+store_status_note: "v1.0 2026-12-27 16:19:01 KST 스토어 정식 출시(published, 클린 앱 dd4ba4d4-de4a-4e7b-b69e-dfab27d9732c · 80,232 B · 수신 원본 e166ef41에 2행 주석 1줄 추가)"
 ---
 
 ## AI Quick Reference (비서 전용 빠른 참조)
@@ -23,7 +28,7 @@ status: "draft"
 
 ### 1. 앱 한 줄 정체
 
-- 출장·병원·모임 비서 v1.0 (`slug: trip-maker`) — "먼 곳에 다녀오시나 봐요?"라는 부제 아래, 출장·병원·모임 같은 하루 동선을 요약·가는길·식사·일정·오는길 5탭 예시(가상)로 보여 주고, 맨 위 버튼 한 번으로 내 일정에 맞는 전용 동선 미니앱을 새로 뽑아 쓰는 기본 폼. 서버·계정·네트워크 없음, 앱 데이터 키 9개(`trip_sample_chk_*` 7 + `trip_sample_route` + `trip_template_spec_v1`)와 추가 식사 키(`trip_sample_meals_v1`, `trip_sample_meal_<id>`, 첫 추가 때 생성). 이 앱은 읽기 전용 템플릿이라 피클이 쓰는 키가 없다(새 동선 앱은 별도 신규 미니앱으로 만든다). 스토어 상태: `draft` (2026-12-27 초안 완성 · `mini-app create`·`store-draft` 미실행).
+- 출장·병원·모임 비서 v1.0 (`slug: trip-maker`) — "먼 곳에 다녀오시나 봐요?"라는 부제 아래, 출장·병원·모임 같은 하루 동선을 요약·가는길·식사·일정·오는길 5탭 예시(가상)로 보여 주고, 맨 위 버튼 한 번으로 내 일정에 맞는 전용 동선 미니앱을 새로 뽑아 쓰는 기본 폼. 서버·계정·네트워크 없음, 앱 데이터 키 9개(`trip_sample_chk_*` 7 + `trip_sample_route` + `trip_template_spec_v1`)와 추가 식사 키(`trip_sample_meals_v1`, `trip_sample_meal_<id>`, 첫 추가 때 생성). 이 앱은 읽기 전용 템플릿이라 피클이 쓰는 키가 없다(새 동선 앱은 별도 신규 미니앱으로 만든다). 스토어 상태: v1.0 정식 출시(`published`, 2026-12-27 16:19:01 KST `mini_app_store_approved` · 클린 앱 `dd4ba4d4-de4a-4e7b-b69e-dfab27d9732c` · 80,232 B · `app_sha256` `7d1eab93dfc84526b713653d352c81b702d235b462a86dd8f8d81b2e27a27c26`). 출시본은 클린 빌드 새 앱 `dd4ba4d4-…`이며, 기존 초안 앱 ID `8b031e4a-f411-4da7-9c82-f0debe6410b9`는 출시본이 아니다. 클린 빌드는 수신 원본 `e166ef41…` 2행에 `<!-- trip-maker v1.0 clean build (2026-12-27) -->` 주석 1줄만 추가한 것이다.
 
 ### 2. `? 설명` 응답 가이드
 
@@ -71,7 +76,7 @@ status: "draft"
 - 오는길 버튼 라벨: `지연 · 다시 계산`(일정이 밀렸을 때 막차까지 하행 재계산) · `하차 알림 걸어 줘`(`채팅 알림으로 예약돼요` 표시). 가는길 `지연·도착 확인`과 이름이 다르다.
 - `예시 화면`의 서울역↔판교 테크노밸리, KTX 101/102 (예시), ○○빌딩, A~D 식당은 전부 가상 예시이며 실제 정보가 아니다.
 - 자정 넘김 하행 시간표(예: `24:30`, 익일 `00:10`)는 분 단위(24:30 = 1470분)로 환산해 정렬한다.
-- 이 앱은 스토어 초안 단계다. `mini-app create`·`store-draft`는 메인에서 진행한다.
+- 이 앱은 2026-12-27 16:19:01 KST 스토어 정식 출시(`published`)됐다 — 클린 앱 `dd4ba4d4-de4a-4e7b-b69e-dfab27d9732c`. 기존 초안 앱 ID `8b031e4a-f411-4da7-9c82-f0debe6410b9`는 쓰지 않는다.
 
 ## Purpose & Non-Goals
 
@@ -89,8 +94,10 @@ status: "draft"
 | 항목 | 값 |
 | --- | --- |
 | 버전 | `1.0` |
-| `index.html` | 1,739줄 · 71,950자 · 80,270 bytes |
-| `sha256`(index.html) | `059c4f7d3b99d23023f44b1138e5539d67b7e15321cde064a28a632b8707acb8` |
+| 스토어 앱 ID | `dd4ba4d4-de4a-4e7b-b69e-dfab27d9732c` (클린 빌드 새 앱 · 기존 초안 `8b031e4a-f411-4da7-9c82-f0debe6410b9` 아님) |
+| 스토어 출시 | `published` · 2026-12-27 16:19:01 KST `mini_app_store_approved` (첫 출시) |
+| `index.html` (출시 클린 빌드) | `80,232 B` — 클린 빌드 실측 파일은 직접 받지 않아 줄·자 수는 미실측 (초안 빌드 `059c4f7d…` 실측은 1,739줄 · 71,950자 · 80,270 bytes) |
+| `sha256`(index.html, 출시 클린 빌드) | `7d1eab93dfc84526b713653d352c81b702d235b462a86dd8f8d81b2e27a27c26` — 수신 원본 `e166ef412a04aa9574f547cbf5bc10feda088c1dd350989f36f031152955ded6` 2행에 `<!-- trip-maker v1.0 clean build (2026-12-27) -->` 주석 1줄만 추가 |
 | `prompt:` | 6건 (정적 6 + JS 동적 0) — 앱 본체 기준 · 최대 104 코드포인트(`prompt:` 포함). 표준 스니펫 `? 설명` 별도 1건(43) → 적용 시 총 7건 |
 | 저장 키 (스토어 시드) | 9개 — `example-content.json` top-level 10키 중 `pickle_meta_doc` 제외. 추가 식사 키 2종은 시드 0개 |
 | 예약 작업 | `scheduled_work.json` 1건(`make-trip-app`, agent) — request 374자 (≤500) |
@@ -274,7 +281,7 @@ status: "draft"
 10. 시간표 정렬: 자정 넘김(`24:xx` / 익일 `00:xx`) 하행 시간표는 분 단위로 환산해 정렬한다(24:30 = 1470분).
 11. 식사: 점심·저녁 기본 카드 + `+ 식사 추가` 인라인 폼(끼니 칩 4개·식당명(선택)·메모/시간(선택)). 빈 값·중복은 인라인 안내로 막고, 모바일 키보드가 올라와도 저장 버튼이 가리지 않게 폼 아래 여유 패딩·저장 버튼 스크롤 보정을 둔다. 추가 카드만 2탭 인라인 확인으로 삭제. `↺ 체크 초기화`는 완료 체크만 되돌리고 추가 식사 카드는 남긴다.
 12. 개인정보 0%: 전화번호·이메일·13자리 타임스탬프·주민번호형 숫자열·실제 일정·실명·실제 식당명 0건. 예시는 전부 가상(`예시 화면`).
-13. 빌드·문서 동기화: `index.html`이 바뀌면 이 문서 frontmatter의 `app_sha256`·`prompt_count`·`storage_key_count`·`updated_at`과 `manifest.json` 항목(`sha256` = 이 문서 해시, `app_sha256`, `updated_at`)을 함께 갱신한다.
+13. 빌드·문서 동기화: `index.html`이 바뀌면 이 문서 frontmatter의 `app_sha256`·`prompt_count`·`storage_key_count`·`updated_at`과 `manifest.json` 항목(`sha256` = 이 문서 해시, `app_sha256`, `updated_at`)을 함께 갱신한다. 2026-12-27 16:19:01 KST v1.0 정식 출시(클린 앱 `dd4ba4d4-de4a-4e7b-b69e-dfab27d9732c`, 출시 클린 빌드 `80,232 B` · `sha256` `7d1eab93…7c26` — 수신 원본 `e166ef41…` 2행에 `<!-- trip-maker v1.0 clean build (2026-12-27) -->` 주석 1줄만 추가). 클린 빌드 실물은 직접 수령하지 않아 줄·자 수는 미실측이다.
 
 ---
 
@@ -288,9 +295,11 @@ status: "draft"
 - `식사` 점심·저녁 기본 카드 + `+ 식사 추가` 인라인 폼 + `추천받기`.
 - 4단계 인터뷰 워크플로우·탭 제거 규칙·자가용 모드·전날/당일/종료 자동화를 `trip_template_spec_v1`·`scheduled_work.json`·이 문서에 반영.
 - 표준 스니펫 `? 설명` + `pickle_meta_doc` 1회 seed + 하단 정적 설명서 링크 + `pickle-meta` JSON.
-- 실측: `index.html` 1,739줄 · 71,950자 · 80,270 bytes · SHA-256 `059c4f7d3b99d23023f44b1138e5539d67b7e15321cde064a28a632b8707acb8` · `prompt:` 6건(스니펫 +1) · 시드 키 9개 · 예약 작업 1건(374자).
+- 실측(초안 빌드 `059c4f7d…` 기준): `index.html` 1,739줄 · 71,950자 · 80,270 bytes · SHA-256 `059c4f7d3b99d23023f44b1138e5539d67b7e15321cde064a28a632b8707acb8` · `prompt:` 6건(스니펫 +1) · 시드 키 9개 · 예약 작업 1건(374자). 출시 클린 빌드(`7d1eab93…7c26`, `80,232 B`)는 수신 원본 `e166ef41…` 2행에 `<!-- trip-maker v1.0 clean build (2026-12-27) -->` 주석 1줄만 추가(줄·자 수 미실측).
 - 검증: 정적 `138/138` PASS · Playwright E2E `171/171` PASS · 스크린샷 7장.
+- **스토어 출시**: 2026-12-27 16:19:01 KST `mini_app_store_approved`(첫 출시 · `published`) — 클린 앱 `dd4ba4d4-de4a-4e7b-b69e-dfab27d9732c`. 클린 빌드 `80,232 B` · SHA-256 `7d1eab93dfc84526b713653d352c81b702d235b462a86dd8f8d81b2e27a27c26` — 수신 원본 `e166ef41…` 2행에 `<!-- trip-maker v1.0 clean build (2026-12-27) -->` 주석 1줄만 추가. 기존 초안 앱 ID `8b031e4a-f411-4da7-9c82-f0debe6410b9`는 출시본이 아니다.
 
 ### 이 문서
 
+- 2026-12-27 — v1.0 정식 출시(2026-12-27 16:19:01 KST, 클린 앱 `dd4ba4d4-de4a-4e7b-b69e-dfab27d9732c`) 반영: `status`/`store_status: published`, `store_app_id` 추가, `app_sha256`을 출시 클린 빌드 `7d1eab93…7c26`로 교체(수신 원본 `e166ef41…` 2행에 `<!-- trip-maker v1.0 clean build (2026-12-27) -->` 주석 1줄 추가).
 - 2026-12-27 — 최초 작성 (pickle-app-doc/1 · `pickle_meta_doc` · `trip_template_spec_v1`).

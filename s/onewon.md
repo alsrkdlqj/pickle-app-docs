@@ -7,12 +7,15 @@ version: "1.3"
 updated_at: 2026-12-27
 author: 요거 (연구소장)
 store_status: published
-store_status_note: "v1.2 2026-12-26 10:29 스토어 출시(published) · v1.3 검증 PASS·스토어 반영 대기"
+store_status_note: "v1.3 2026-12-27 16:35:59 스토어 정식 출시(published, 새 클린 앱 718d8ac4-e2ed-4acd-86cc-fecbc1526741 · 기존 v1.2 앱 스토어 내림)"
+store_app_id: 718d8ac4-e2ed-4acd-86cc-fecbc1526741
 docs_url: https://alsrkdlqj.github.io/pickle-app-docs/s/onewon.md
 prompt_count: 6
 storage_key_count: 29
-sha256: "e27cdd332fc33a51bb42465fbb047735871f24936e648fad2329a6ec4d7ef427"
+sha256: "f506f1a016e2175a3b91fd015d00f1af71d50d2c595d83ba13a93c918965b641"
+sha256_note: "출시 클린 빌드(2026-12-27 16:35:59) — 원본 검증본 e27cdd332fc33a51bb42465fbb047735871f24936e648fad2329a6ec4d7ef427에서 2행 주석 1줄만 추가된 클린 빌드, from_received_file 없음"
 app_file: work/onewon-ledger-v1.3/build/index.html
+# 아래 app_lines·app_chars·app_bytes는 원본 검증본(e27cdd33…) 기준 실측값. 출시 클린 빌드(f506f1a0…)는 2행 주석 1줄 추가 차이뿐이며 클린 빌드 실측 파일은 직접 받지 않아 줄·자·바이트를 재실측하지 않았다.
 app_lines: 10993
 app_chars: 606916
 app_bytes: 647916
@@ -25,7 +28,7 @@ build_date: 2026-12-27
 
 ### 1. 앱 한 줄 정체
 
-- **1원 가계부 v1.3** (`slug: onewon`) — 통장·카드·대출·자산을 1원까지 맞춰 기록하는 가계부 스토어 미니앱. v1.3은 화면을 4탭(`기록·내역` / `분석·리포트` / `자산·카드` / `예산·고정`)으로 나눈 개편으로, 상단 고정 헤더(월 이동 · `? 설명` · `추가 기능`)와 컴팩트 요약 카드 1장을 4탭 공통으로 둔다. 데이터는 100% 기기 안 `localStorage`(`gb_v1_*` 29키 + 설명서 키 `pickle_meta_doc` = 총 30키, v1.3 새 저장 키 0개)에만 있고 서버·계정·네트워크 요청이 없다. 피클의 쓰기 경로는 `gb_v1_import_batch` 1키 1회 write뿐이고, 실제 반영은 사용자 배너 1탭이다. 스토어 상태: `published`는 현재 출시본 **v1.2**(2026-12-26 10:29 스토어 심사 통과) 기준이며, **v1.3은 보안·회귀 검증 PASS · 스토어 반영·출시 대기**다.
+- **1원 가계부 v1.3** (`slug: onewon`) — 통장·카드·대출·자산을 1원까지 맞춰 기록하는 가계부 스토어 미니앱. v1.3은 화면을 4탭(`기록·내역` / `분석·리포트` / `자산·카드` / `예산·고정`)으로 나눈 개편으로, 상단 고정 헤더(월 이동 · `? 설명` · `추가 기능`)와 컴팩트 요약 카드 1장을 4탭 공통으로 둔다. 데이터는 100% 기기 안 `localStorage`(`gb_v1_*` 29키 + 설명서 키 `pickle_meta_doc` = 총 30키, v1.3 새 저장 키 0개)에만 있고 서버·계정·네트워크 요청이 없다. 피클의 쓰기 경로는 `gb_v1_import_batch` 1키 1회 write뿐이고, 실제 반영은 사용자 배너 1탭이다. 스토어 상태: v1.3이 정식 출시본(`published`, 2026-12-27 16:35:59 스토어 심사 통과, 새 클린 앱 `718d8ac4-e2ed-4acd-86cc-fecbc1526741`). v1.2(2026-12-26 10:29 스토어 심사 통과)는 v1.3 무주석 원본의 `from_received_file: true` 플래그로 `store-draft` 갱신이 막혀 기존 앱을 스토어에서 내렸다. 출시 클린 빌드 `sha256`은 `f506f1a016e2175a3b91fd015d00f1af71d50d2c595d83ba13a93c918965b641`(원본 검증본 `e27cdd332fc33a51bb42465fbb047735871f24936e648fad2329a6ec4d7ef427`에서 2행 주석 1줄만 추가 · `from_received_file` 없음).
 
 ### 2. `? 설명` 응답 가이드
 
@@ -100,8 +103,10 @@ build_date: 2026-12-27
 | 항목 | 값 |
 |---|---:|
 | 버전 | `1.3` (문서·`pickle_meta_doc.ver` = `1.3` · 스토어 시드 `gb_v1_meta.version` = `1.2.0` 유지) |
-| `build/index.html` | 10,993줄 · 606,916자 · 647,916 bytes |
-| `sha256` | `e27cdd332fc33a51bb42465fbb047735871f24936e648fad2329a6ec4d7ef427` |
+| 스토어 앱 ID | `718d8ac4-e2ed-4acd-86cc-fecbc1526741` (v1.3 클린 앱 · 기존 v1.2 앱 `4138a456-…`는 스토어 내림) |
+| 스토어 출시 | `published` · 2026-12-27 16:35:59 스토어 정식 출시 (v1.2 최초 출시 2026-12-26 10:29는 이력으로 유지) |
+| `build/index.html` (원본 검증본 `e27cdd33…`) | 10,993줄 · 606,916자 · 647,916 bytes — 원본 검증본 기준 실측값. 출시 클린 빌드(`f506f1a0…`)는 2행 주석 1줄 추가 차이뿐이고 클린 빌드 실측 파일은 미수령 |
+| `sha256` (출시 클린 빌드) | `f506f1a016e2175a3b91fd015d00f1af71d50d2c595d83ba13a93c918965b641` — 원본 검증본 `e27cdd332fc33a51bb42465fbb047735871f24936e648fad2329a6ec4d7ef427`에서 2행 주석 1줄만 추가(`from_received_file` 없음) |
 | 인라인 `<script>` | 3개 — 본체 477,398자 + `pickle-meta` JSON 591자 + `pickle_meta_doc` seed 455자 (외부 `<script src>` 0) |
 | `prompt:` | 6건 (정적 4 — `? 설명` 1 + `askList` 3, JS 동적 2) · 본문 최대 82 · `prompt:` 포함 최대 89 코드포인트 |
 | 저장 키 | `gb_v1_*` 29개 + 표준 키 `pickle_meta_doc` 1개 = `example-content.json` 최상위 30키 · v1.3 새 저장 키 0개 |
@@ -121,7 +126,7 @@ build_date: 2026-12-27
 - **민감정보 수집 없음.** 급여명세서에서 이름·사번·주민번호·계좌번호를 추출·저장하지 않고 사진 원본도 저장하지 않는다. 예시 데이터는 100% 가상 수치.
 - **금융 조언 아님.** 가상 계산기 3탭은 `참고용 단순 계산`, 장기 자산 시뮬레이션은 `가정치 기반 참고용 시뮬레이션 · 실제 수익을 보장하지 않아요.` 문구를 동반한다.
 - **미지원으로 둔 것.** 마이너스 통장 미지원(`기록·내역` 탭 하단 각주: `잔액 맞추기는 0원 이상 잔액만 다뤄요. 마이너스 통장은 지원하지 않아요.`), 부분취소·이자 할부 추후 지원 예정(현재는 금액 직접 수정·잔액 맞추기 안내).
-- **스토어 상태.** v1.2가 2026-12-26 10:29 스토어 심사 통과(정식 출시)된 현재 출시본(`published`)이다. v1.3은 2026-12-27 보안·회귀 검증 PASS 상태이며 스토어 반영·출시 대기다(`manifest.json`의 `status: published`는 현재 출시본 v1.2 기준이고, `status_note`에 v1.3 반영 대기를 명시).
+- **스토어 상태.** v1.3이 2026-12-27 16:35:59 스토어 심사 통과(정식 출시)된 현재 출시본(`published`, 새 클린 앱 `718d8ac4-e2ed-4acd-86cc-fecbc1526741`)이다. v1.2(2026-12-26 10:29 스토어 심사 통과)는 v1.3 무주석 원본의 `from_received_file: true` 플래그로 `store-draft` 갱신이 막혀 기존 앱을 스토어에서 내렸고, v1.2의 2026-12-26 10:29 출시 이력은 그대로 남는다. `manifest.json`의 `status: published`·`app_sha256: f506f1a0…b641`은 v1.3 클린 앱 기준이다.
 
 ## Storage Keys & Schema
 
@@ -322,9 +327,9 @@ build_date: 2026-12-27
 8. **백업/복원.** `{app:"1원 가계부", type:"onewon-ledger-backup", backupVersion:2, schemaVersion:2, exportedAt, keys:{"gb_v1_…": "<JSON 문자열>"}}`. `gb_v1_import_batch` 제외 · `pickle_meta_doc` 제외(`gb_v1_` 밖). v1.0(`backupVersion` 없음 · `schemaVersion:1`) 하위 호환. 레거시 `gb_v1_cat_cat_*` → `gb_v1_cat_*` 정규화는 **내보내기·복원·import 적용(모두 사용자 동작) 시에만** 한다. 제한: 300,000자 · 80자 키 · 200,000자 값, `__proto__`/`constructor`/`prototype` 차단, `gb_v1_` 외 키 차단, 2단계 확인.
 9. **기능 플래그.** `gb_v1_ext_flags`의 `longTermAsset` · `expert`는 기본 OFF. 켰을 때만 리포트의 장기 자산 계산기 카드·`재무제표` 탭(4탭)·`재무제표에서 보기` 버튼이 보인다. 끄면 기록은 그대로 남는다.
 10. **정적 가드.** 외부 URL은 설명서 링크 `https://alsrkdlqj.github.io/pickle-app-docs/s/onewon.md` 1종(`pickle-meta` JSON·`pickle_meta_doc` seed·하단 `<a href>` 3곳)과 SVG xmlns 상수 1건만 허용. 외부 CDN/폰트/이미지 0, `<script src>` 0(인라인 `<script>` 3개), `innerHTML`/`outerHTML`/`insertAdjacentHTML`/`document.write` 0, `fetch`/XHR/WebSocket/sendBeacon 0, `eval`/`new Function` 0, `alert`/`confirm`/`prompt` 직접 호출 0, `preserveAspectRatio="none"` 0, 개인정보(PII) 패턴 0, 금지어 0.
-11. **빌드·문서 동기화.** v1.3 제작 측 보고 기준 정적 `157/157` ALL PASS · Playwright E2E `918/918` ALL PASS(390×844 / 360×740, 라이트·다크) · 2026-12-27 최종 보안·회귀 검증 PASS. `build/index.html`이 바뀌면 이 문서 frontmatter의 `sha256`·`prompt_count`·`storage_key_count`·`updated_at`과 `manifest.json` 항목(`sha256` = 이 문서의 해시, `app_sha256`, `updated_at`)을 함께 갱신한다.
+11. **빌드·문서 동기화.** v1.3 제작 측 보고 기준 정적 `157/157` ALL PASS · Playwright E2E `918/918` ALL PASS(390×844 / 360×740, 라이트·다크) · 2026-12-27 최종 보안·회귀 검증 PASS. 2026-12-27 16:35:59 v1.3 정식 출시(새 클린 앱 `718d8ac4-e2ed-4acd-86cc-fecbc1526741`, 출시 클린 빌드 `sha256` `f506f1a0…b641` — 원본 검증본 `e27cdd33…f427`에서 2행 주석 1줄만 추가). `build/index.html`이 바뀌면 이 문서 frontmatter의 `sha256`·`prompt_count`·`storage_key_count`·`updated_at`과 `manifest.json` 항목(`sha256` = 이 문서의 해시, `app_sha256`, `updated_at`)을 함께 갱신한다.
 12. **표준 스니펫 인라인 적용 (v1.3부터).** v1.3 앱 본체에 표준 2중 결합 스니펫이 그대로 들어 있다 — ① `pickle_meta_doc` 키 1개(`gb_v1_` 밖, 없거나 ver 불일치 시 1회 seed, `ver:"1.3"`) ② `? 설명` `prompt:` 1건(앱 본체 `prompt:` 5→6건, 36 코드포인트) ③ `<script type="application/json" id="pickle-meta">` 3줄 요약 ④ 하단 정적 `<a href="https://alsrkdlqj.github.io/pickle-app-docs/s/onewon.md">앱 상세 설명서 (.md)</a>` 외부 URL 1종. `example-content.json`에도 `pickle_meta_doc` 1키가 들어가 최상위 30키가 됐다. `pickle_meta_doc` seed는 `init()` 무쓰기 원칙의 유일한 명시적 예외다.
-13. **미실시(검증 한계).** 실제 피클 앱 웹뷰(실기기)·스토어 `--example-content-file`/`--scheduled-work-file` 실제 주입·스토어 심사·스토어 사본 `pickle_meta_doc` 시드 노출·스토어 반영(v1.3)은 미확인이다(제작 측 정적 157/157 · Playwright E2E 918/918 · 최종 보안·회귀 검증 PASS까지 완료).
+13. **미실시(검증 한계).** 실제 피클 앱 웹뷰(실기기)·스토어 `--example-content-file`/`--scheduled-work-file` 실제 주입·스토어 사본 `pickle_meta_doc` 시드 노출은 미확인이다(제작 측 정적 157/157 · Playwright E2E 918/918 · 최종 보안·회귀 검증 PASS까지 완료). 스토어 심사·출시는 2026-12-27 16:35:59 통과(정식 출시, 상대 비서 보고 기준)로 확인됐다. 클린 빌드 파일 실물은 직접 수령하지 않아 출시 클린 빌드 `sha256` `f506f1a0…b641`·`from_received_file` 없음은 보고값 기준이며, `app_lines`·`app_chars`·`app_bytes`는 원본 검증본(`e27cdd33…`) 실측값이다.
 
 ## Changelog
 
@@ -336,9 +341,10 @@ build_date: 2026-12-27
 - **자산·카드**: 3숫자 히어로(가진 돈·갚을 돈·진짜 내 돈 + 전월 대비), 카드 결제예정액(`자세히` 시트), 통장 잔액, 대출·갚을 돈, 잔액 맞추기 · 통장·카드 관리.
 - **예산·고정**: 오늘 나갈 고정지출, 예산 vs 실제, 분류별 예산, 총 예산, 3개월 평균 초안, 고정지출, 나의 목표.
 - **`? 설명`·`pickle_meta_doc` 인라인 적용**: 표준 2중 결합 스니펫을 앱 본체에 넣어 `prompt:` 총 6건(`? 설명` 36 코드포인트 포함 · 정적 4 + 동적 2 · 최대 89), `pickle_meta_doc`(`ver:"1.3"`) 1회 seed + `pickle-meta` JSON + 하단 정적 `.md` 링크. `example-content.json`에도 `pickle_meta_doc` 1키가 들어가 최상위 **30키**(`gb_v1_*` 29 + `pickle_meta_doc` 1). `storage_key_count` 29는 `pickle_meta_doc` 제외 값 그대로다.
-- **수치**: `index.html` 10,993줄 · 606,916자 · 647,916 bytes · sha256 `e27cdd332fc33a51bb42465fbb047735871f24936e648fad2329a6ec4d7ef427`. `example-content.json` 30키 · 64,231자 · 66,801 bytes · 31줄 · sha256 `8d21e86849ecb1150b89dc9395dea3389fd5e992d33e6aa6151a0b8735ae0d56`. 거래 227건(2026-01~2026-12)과 앱 데이터 키 29개는 v1.2와 동일(무손실).
-- **검증**: 제작 측 보고 기준 정적 `157/157 ALL PASS` · Playwright E2E `918/918 ALL PASS`(390×844 / 360×740, 라이트·다크). 2026-12-27 최종 보안·회귀 검증 **PASS**(`prompt:` 6건 외부 URL 0건, 위험 패턴 0, PII/토큰 0, 스크린샷 6장 검수). 스토어 상태: v1.2 출시 유지 · v1.3 스토어 반영 대기.
-- **경미 메모(비블로커)**: `예산·고정` 탭에 월 이동 `< 2026년 12월 >`가 상단 공통 헤더와 함께 한 번 더 보인다(같은 월 커서를 움직여 기능 차이 없음). `example-content.json`의 `gb_v1_meta.version`은 `"1.2.0"` 유지(새 빈 가계부는 `"1.3.0"`).
+- **스토어 출시**: 2026-12-27 16:35:59 스토어 심사 통과(정식 출시, `published`) — 새 클린 앱 `718d8ac4-e2ed-4acd-86cc-fecbc1526741`. v1.3 무주석 원본(`e27cdd33…`)은 `from_received_file: true` 플래그로 `store-draft` 갱신이 막혀 기존 v1.2 앱(`4138a456-…`)은 스토어에서 내렸고, 2행에 주석 1줄을 더한 클린 빌드(`f506f1a016e2175a3b91fd015d00f1af71d50d2c595d83ba13a93c918965b641`, `from_received_file` 없음)를 새 앱으로 등록해 출시했다. v1.2 최초 출시(2026-12-26 10:29)는 이력으로 유지한다.
+- **수치**: `index.html` 원본 검증본 `e27cdd33…` = 10,993줄 · 606,916자 · 647,916 bytes(원본 검증본 기준 실측값. 출시 클린 빌드 `f506f1a0…b641`는 2행 주석 1줄 추가만 다르며 클린 빌드 줄·자·바이트 실측 파일 미수령). `example-content.json` 30키 · 64,231자 · 66,801 bytes · 31줄 · sha256 `8d21e86849ecb1150b89dc9395dea3389fd5e992d33e6aa6151a0b8735ae0d56`. 거래 227건(2026-01~2026-12)과 앱 데이터 키 29개는 v1.2와 동일(무손실).
+- **검증**: 제작 측 보고 기준 정적 `157/157 ALL PASS` · Playwright E2E `918/918 ALL PASS`(390×844 / 360×740, 라이트·다크). 2026-12-27 최종 보안·회귀 검증 **PASS**(`prompt:` 6건 외부 URL 0건, 위험 패턴 0, PII/토큰 0, 스크린샷 6장 검수). 스토어 상태: 2026-12-27 16:35:59 정식 출시(`published`, 클린 앱 `718d8ac4-e2ed-4acd-86cc-fecbc1526741`).
+- **경미 메모(비블로커 2건 · 출시본에도 유지)**: ① `예산·고정` 탭에 월 이동 `< 2026년 12월 >`가 상단 공통 헤더와 함께 한 번 더 보인다(같은 월 커서를 움직여 기능 차이 없음). ② `example-content.json`의 `gb_v1_meta.version`은 `"1.2.0"` 유지(새 빈 가계부는 `"1.3.0"`).
 
 ### v1.2 — 2026-12-26 · 월급 명세서 · 경조사·부조 · 추가 기능 메뉴 정리
 
@@ -360,5 +366,6 @@ build_date: 2026-12-27
 
 ### 이 문서
 
+- 2026-12-27 — v1.3 정식 출시(2026-12-27 16:35:59, 새 클린 앱 `718d8ac4-e2ed-4acd-86cc-fecbc1526741`) 반영: `store_status_note`·`store_app_id` 갱신, `sha256`을 출시 클린 빌드 `f506f1a016e2175a3b91fd015d00f1af71d50d2c595d83ba13a93c918965b641`로 교체(원본 검증본 `e27cdd33…f427`에서 2행 주석 1줄만 추가 · `from_received_file` 없음).
 - 2026-12-27 — v1.3 4탭 개편·`pickle_meta_doc` 이중 시드·`prompt:` 6건 실측값으로 갱신.
 - 2026-12-27 — 최초 작성 (`pickle-app-doc/1`, R1 확정 2중 결합 표준 + `pickle_meta_doc`, 요거).

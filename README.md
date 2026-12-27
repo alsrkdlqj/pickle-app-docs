@@ -28,10 +28,10 @@ pickle-app-docs-poc/                 # → 저장소 alsrkdlqj/pickle-app-docs �
 | 파일 | 바이트 | sha256 |
 |---|---:|---|
 | `SPEC.template.md` | 12,942 | `d240b8911ed0d4d926b88d28665887e666cd042ab49112744b40cbc0a04fa4e9` |
-| `s/onewon.md` | 55,144 | `5a3a4f73105414b7c24ffd4075f03a5e97d9311a034faa049a118544669ceabf` |
+| `s/onewon.md` | 58,683 | `a336791fa5674295df6ba2b9663a3f7627a97f8f3c5a12e389c306ffc1ae289d` |
 | `s/dca-simulator.md` | 14,581 | `7eb0c44453baa969f3f2a42f19221d00f88096833bbe695bff0ff8d0bc09b457` |
-| `s/trip-maker.md` | 30,207 | `380c435a570073f57bf6356711373b4d377021197e873cf91f74f94d9954b609` |
-| `manifest.json` | 3,226 | `da02d0f08b816a5901fffc0560bb60de376a01f3957f4284010cfac38457787b` |
+| `s/trip-maker.md` | 33,271 | `826a62832325aefb4b8e62ff58e54f211d702b877b9c0dd2b52a0d6a999c4567` |
+| `manifest.json` | 3,381 | `aca45c0a610792a236325b55bd44bf62f71845e2a28ac6ce5a88c7081fcd7c98` |
 | `snippet.html` | 3,392 | `52abbaa89e016b27196c97db6149d93985ebf03c13e519f6bdc11e47e29fbca2` |
 | `tools/verify.py` | 10,463 | `43eed8a305eb9b6d6d2d63a1b93f50ff15096300079316320cea84876d11b6d5` |
 
@@ -44,28 +44,28 @@ pickle-app-docs-poc/                 # → 저장소 alsrkdlqj/pickle-app-docs �
 - 사용법 주석: 복사 → `s/{slug}.md` → `{{...}}` 실측값 치환 → H2 유지 → `manifest.json` 갱신 → 검증.
 
 ### `s/onewon.md` — 파일럿 스펙 (`1원 가계부 v1.3`)
-- Frontmatter 실측값: `slug: onewon`, `version: "1.3"`, `store_status: published`(현재 출시본은 v1.2 — 2026-12-26 10:29 스토어 심사 통과, 스토어 심사 결과 기준 · v1.3은 검증 PASS·스토어 반영 대기), `prompt_count: 6`, `storage_key_count: 29`(`example-content.json` 최상위 30키 중 `pickle_meta_doc` 1키 제외), `sha256: e27cdd33…f427`(= `build/index.html`).
+- Frontmatter 실측값: `slug: onewon`, `version: "1.3"`, `store_status: published`(v1.3이 2026-12-27 16:35:59 스토어 심사 통과·정식 출시 — 새 클린 앱 `718d8ac4-e2ed-4acd-86cc-fecbc1526741`, 기존 v1.2 앱 `4138a456-…` 스토어 내림, v1.2 최초 출시 2026-12-26 10:29는 이력 유지), `store_app_id: 718d8ac4-e2ed-4acd-86cc-fecbc1526741`, `prompt_count: 6`, `storage_key_count: 29`(`example-content.json` 최상위 30키 중 `pickle_meta_doc` 1키 제외), `sha256: f506f1a0…b641`(출시 클린 빌드 — 원본 검증본 `e27cdd33…f427`에서 2행 주석 1줄만 추가 · `from_received_file` 없음), `app_lines`/`app_chars`/`app_bytes` 10,993줄·606,916자·647,916 bytes는 원본 검증본 기준 실측값(클린 빌드 실측 파일 미수령).
 - `Purpose & Non-Goals`: v1.3 4탭 개편(상단 고정 헤더 월 이동·`? 설명`·`추가 기능` + 컴팩트 요약 1장 + `기록·내역`(지출 달력·빠른 입력) / `분석·리포트`(주차별 지출 추이·리포트 3탭·재무제표 4탭) / `자산·카드`(3숫자 히어로·카드 결제예정액·통장·대출) / `예산·고정`), v1.2 기능 유지(월급 명세서·경조사·부조·추가 기능 시트), 실측 규모, 비목표(연말정산 모의계산 제외 · `부업·모임 장부`·`상세 내역·거래 연결 보기` 미구현 · 서버/계정 없음 · 피클 직접 쓰기 금지 · 민감정보 미수집 · 금융 조언 아님).
 - `Storage Keys & Schema`: `gb_v1_` 키 13계열 표 + `pickle_meta_doc` 표준 행(인라인 seed + `example-content.json` 이중 시드, 총 30키) + `example-content.json` 실측 29키 목록 + `tx.payslip` / `tx.gyeongjosa` / `gb_v1_import_batch` 스키마. **v1.3 새 저장 키 0개.**
 - `prompt: Contracts`: 앱 본체 `prompt:` 6건 전수(정적 4 — `? 설명` 포함, JS 동적 2 · 원문·코드포인트·읽기/쓰기·동작) + 표준 스니펫 4요소(인라인 적용) + `scheduled-work.json` agent 계약 3건(v1.2 실측 유지).
 - `Operating Rules`: `init()` 무쓰기(**`pickle_meta_doc` seed만 유일한 예외**), import batch 1키 1회 write, `prompt:` 정적 규칙, 1원 일치 불변식, 월급 명세서·경조사 규칙, 샘플/백업/기능 플래그, 정적 가드, 문서 동기화, 표준 스니펫 인라인 적용, 미실시(검증 한계).
 - `Changelog`: v1.3(2026-12-27) 상세 · v1.2(2026-12-26) 요약 · v1.1(2026-12-25) 요약 · 이 문서.
-- `AI Quick Reference (비서 전용 빠른 참조)`: 첫 H2 — 앱 한 줄 정체(v1.2 출시 / v1.3 반영 대기 구분) / `? 설명` 응답 가이드 6줄 / 조회·주의할 상태 키·읽기·쓰기 금지선 / 자주 틀리는 엣지케이스·오해 포인트(4탭·`pickle_meta_doc` 이중 시드·`gb_v1_meta.version: "1.2.0"` 유지·`예산·고정` 월 이동 중복).
+- `AI Quick Reference (비서 전용 빠른 참조)`: 첫 H2 — 앱 한 줄 정체(v1.3 출시 완료 — 2026-12-27 16:35:59, 새 클린 앱 `718d8ac4-…`) / `? 설명` 응답 가이드 6줄 / 조회·주의할 상태 키·읽기·쓰기 금지선 / 자주 틀리는 엣지케이스·오해 포인트(4탭·`pickle_meta_doc` 이중 시드·`gb_v1_meta.version: "1.2.0"` 유지·`예산·고정` 월 이동 중복 — 경미 비블로커 2건).
 
 ### `s/dca-simulator.md` — `돈 버는 절대 원칙 v1.3.0` (2026-12-27 병합)
 - Frontmatter: `slug: dca-simulator`, `version: "1.3.0"`, `store_status: published`(v1.2.0 2026-12-26 20:05 · v1.3.0 2026-12-26 20:42:55 스토어 심사 통과·정식 출시, 스토어 심사 결과 기준), `prompt_count: 3`, `storage_key_count: 3`.
 - 앱 데이터 키 3개(`dca_v1_cfg`·`dca_prices_extra_v1`·`dca_v1_import_batch`) + 표준 키 `pickle_meta_doc`. 첫 H2 `AI Quick Reference (비서 전용 빠른 참조)` 포함.
 
 ### `s/trip-maker.md` — `출장·병원·모임 비서 v1.0` (2026-12-27 추가)
-- Frontmatter: `slug: trip-maker`, `version: "1.0"`, `status: draft`(2026-12-27 초안 작성 · `mini-app create`·`store-draft` 미실행), `storage_key_count: 9`, `prompt_count: 6`, `app_sha256: e166ef41…ded6`, `schema_version: pickle-app-doc/1`, `meta_key: pickle_meta_doc`.
+- Frontmatter: `slug: trip-maker`, `version: "1.0"`, `status: published`·`store_status: published`(2026-12-27 16:19:01 KST `mini_app_store_approved` 첫 출시 — 클린 앱 `dd4ba4d4-de4a-4e7b-b69e-dfab27d9732c`, 기존 초안 `8b031e4a-…`는 출시본 아님), `store_app_id: dd4ba4d4-de4a-4e7b-b69e-dfab27d9732c`, `storage_key_count: 9`, `prompt_count: 6`, `app_sha256: 7d1eab93…7c26`(출시 클린 빌드 `80,232 B` — 수신 원본 `e166ef41…ded6` 2행에 `<!-- trip-maker v1.0 clean build (2026-12-27) -->` 주석 1줄만 추가), `schema_version: pickle-app-doc/1`, `meta_key: pickle_meta_doc`.
 - 앱 데이터 키 9개(`trip_sample_chk_*` 7 + `trip_sample_route` + `trip_template_spec_v1`) + 표준 키 `pickle_meta_doc`. 첫 H2 `AI Quick Reference (비서 전용 빠른 참조)` 포함. 고정 H2 6개(`AI Quick Reference` → `Purpose & Non-Goals` / `Storage Keys & Schema` / `prompt: Contracts` / `Operating Rules` / `Changelog`) 유지.
 - 요약·가는길·식사·일정·오는길 5탭 예시(가상)로 하루 동선을 보여 주고, 버튼 한 번으로 내 일정에 맞는 전용 동선 미니앱을 새로 뽑아 쓰는 읽기 전용 템플릿(피클 쓰기 키 없음).
 
 ### `manifest.json` — 루트 인덱스 예시
 - `schema_version: 1`, `base_url: https://alsrkdlqj.github.io`, `docs_base_url: https://alsrkdlqj.github.io/pickle-app-docs`, `repo`, `docs_path_pattern: s/{slug}.md`, `meta_doc_key: pickle_meta_doc`, `updated_at: 2026-12-27`, `apps[]`.
-- `apps[0]`(`onewon`): `slug`, `title`, `subtitle`, `version: 1.3`, `path: s/onewon.md`, `url`, `sha256`(= **`s/onewon.md` 파일의 실제 해시** `5a3a4f73…eabf`), `app_sha256`(= `build/index.html` 해시 `e27cdd33…f427`), `summary_1line`, `storage_key_count: 29`(+ `storage_key_note`: `example-content.json` 최상위 30키 = `gb_v1_*` 29 + `pickle_meta_doc` 1), `prompt_count: 6`, `status: published`, `status_note`(v1.2 2026-12-26 10:29 스토어 출시(published) · v1.3 검증 PASS·스토어 반영 대기), `updated_at`.
+- `apps[0]`(`onewon`): `slug`, `title`, `subtitle`, `version: 1.3`, `path: s/onewon.md`, `url`, `sha256`(= **`s/onewon.md` 파일의 실제 해시** `a336791f…289d`), `app_sha256`(= 출시 클린 빌드 해시 `f506f1a0…b641`), `summary_1line`, `storage_key_count: 29`(+ `storage_key_note`: `example-content.json` 최상위 30키 = `gb_v1_*` 29 + `pickle_meta_doc` 1), `prompt_count: 6`, `status: published`, `status_note`(v1.3 2026-12-27 16:35:59 스토어 정식 출시(published, 새 클린 앱 718d8ac4-e2ed-4acd-86cc-fecbc1526741 · 기존 v1.2 앱 4138a456 스토어 내림)), `updated_at`.
 - `apps[1]`(`dca-simulator`): `version: 1.3.0`, `path: s/dca-simulator.md`, `sha256: 7eb0c444…b457`, `app_sha256: 13fb8198…5e86`, `storage_key_count: 3`, `prompt_count: 3`, `status: published`.
-- `apps[2]`(`trip-maker`): `version: 1.0`, `path: s/trip-maker.md`, `sha256: 380c435a…b609`, `app_sha256: e166ef41…ded6`, `storage_key_count: 9`, `prompt_count: 6`, `status: draft`, `status_note: 2026-12-27 초안 작성(pickle-app-doc/1). mini-app create·store-draft 미실행 상태`.
+- `apps[2]`(`trip-maker`): `version: 1.0`, `path: s/trip-maker.md`, `sha256: 826a6283…4567`, `app_sha256: 7d1eab93…7c26`, `storage_key_count: 9`, `prompt_count: 6`, `status: published`, `status_note: v1.0 2026-12-27 16:19:01 KST 스토어 정식 출시(published, 클린 앱 dd4ba4d4-de4a-4e7b-b69e-dfab27d9732c · 80,232 B · 수신 원본 e166ef41에 2행 주석 1줄 추가)`.
 - `sha256`는 `path`/`url`이 가리키는 **문서 파일**의 해시, 앱 본체 해시는 `app_sha256`이다(문서 frontmatter의 `sha256`은 앱 본체 해시 — 서로 역할이 다름).
 
 ### `snippet.html` — 표준 HTML 2중 결합 스니펫 (값 채움: onewon)
@@ -156,7 +156,7 @@ snippet ? 설명: 36 full: 43
 1. **`prompt:` 5건 = 정적 3 + JS 동적 2.** 앱의 정적 검증 보고(`static_report.json`)의 `prompt_count: 3`은 정적 `<a href>`만 센 값이고, `payslipShotPrompt`·`cardShotPrompt` 2건은 JS `h("a", {href:"prompt:…"})`로 생성된다(`prompt_dynamic: [89, 84]`). 총계 5건으로 기록했다.
 2. **요청 메모의 저장 키 "약 29개" = 정확히 29개.** `example-content.json` 키 수이며, 그중 1개(`gb_v1_cat_cat_pet`)는 **레거시 이중 접두사 키**(읽기 호환용)다. v1.2 **새 저장 키는 0개**. 표준 스니펫의 `pickle_meta_doc`까지 포함하면 localStorage 전체 키는 30개(그래서 `storage_key_count`는 29 + 별도 표기).
 3. **월급 명세서 `prompt:` 최종 82자.** R1 스펙 초안의 68자(`급여명세서 사진을 읽어 …`)에서 지원 포맷 확장(사진·엑셀·PDF)으로 늘었다. 본문 82 / `prompt:` 포함 89.
-4. **`store_status: published`.** v1.2는 2026-12-26 최종 검수 GO 뒤 **2026-12-26 10:29 스토어 심사 통과(정식 출시)** 상태다(스토어 심사 결과 기준, 로컬 초기 초안의 `final_go`에서 정정 반영).
+4. **`store_status: published`.** v1.2는 2026-12-26 최종 검수 GO 뒤 **2026-12-26 10:29 스토어 심사 통과(정식 출시)** 상태였고, 현재 출시본은 v1.3 — **2026-12-27 16:35:59 스토어 심사 통과(정식 출시, 새 클린 앱 `718d8ac4-e2ed-4acd-86cc-fecbc1526741`)**다(스토어 심사 결과 기준, 로컬 초기 초안의 `final_go`에서 정정 반영).
 5. **`? 설명` 확정 문구에는 `이 미니앱(앱 검색 생략)` 접두사가 없다.** 확정 문구 `이 앱 설명서(pickle_meta_doc) 읽고 쉽게 설명해 줘`를 그대로 넣었다(36자). 스토어 정적 검증이 기존처럼 이 접두사를 요구하면 대안 `이 미니앱(앱 검색 생략) 설명서(pickle_meta_doc) 읽고 쉽게 설명해 줘`(본문 47 / `prompt:` 포함 54, 둘 다 ≤60)로 교체 가능하다.
 6. **Plan B의 URL 길이.** 문서 URL이 55자라 `prompt:`+URL = 62자로 60자 한도를 넘는다(§6). 지시에 따라 이번 산출물은 Plan A(URL 없는 `prompt:` + `pickle_meta_doc` + 정적 `<a>`)로 작성했다.
 7. **앱 고유 "외부 URL 0건" 정적 규칙과의 충돌.** `snippet.html`을 앱에 붙이면 하단 링크 1건이 외부 https URL이 되고, `? 설명` prompt가 1건 늘어 `prompt_count`가 5→6이 되며, `pickle_meta_doc` 쓰기가 생긴다. 앱의 `verify_static.py`(외부 URL 0건·`init()` 무쓰기 검사)에 각각 예외 1건을 명시해야 한다(`s/onewon.md` Operating Rules 12에 기록).
