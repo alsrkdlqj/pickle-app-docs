@@ -30,8 +30,8 @@ pickle-app-docs-poc/                 # → 저장소 alsrkdlqj/pickle-app-docs �
 | `SPEC.template.md` | 12,942 | `d240b8911ed0d4d926b88d28665887e666cd042ab49112744b40cbc0a04fa4e9` |
 | `s/onewon.md` | 42,069 | `87f7022667006a115d09b1665c45e2970315f21a5c2abd7599700f0df09c3a8f` |
 | `s/dca-simulator.md` | 14,581 | `7eb0c44453baa969f3f2a42f19221d00f88096833bbe695bff0ff8d0bc09b457` |
-| `s/trip-maker.md` | 29,988 | `380d63557b5dc4fc8cd09c7538aa95c4f44b3329602e659942dec28fe800144f` |
-| `manifest.json` | 3,040 | `1c7eb5ebdf7951f979704bb954cd3cc4ad374e74c24180cf1cd425fa0d4f96ea` |
+| `s/trip-maker.md` | 30,207 | `380c435a570073f57bf6356711373b4d377021197e873cf91f74f94d9954b609` |
+| `manifest.json` | 3,040 | `25d57a0e0e80457ba2eeeb37d45c4e86d3b43c090cbf48bfea1dfa546fb7020f` |
 | `snippet.html` | 3,392 | `52abbaa89e016b27196c97db6149d93985ebf03c13e519f6bdc11e47e29fbca2` |
 | `tools/verify.py` | 10,463 | `43eed8a305eb9b6d6d2d63a1b93f50ff15096300079316320cea84876d11b6d5` |
 
@@ -57,7 +57,7 @@ pickle-app-docs-poc/                 # → 저장소 alsrkdlqj/pickle-app-docs �
 - 앱 데이터 키 3개(`dca_v1_cfg`·`dca_prices_extra_v1`·`dca_v1_import_batch`) + 표준 키 `pickle_meta_doc`. 첫 H2 `AI Quick Reference (비서 전용 빠른 참조)` 포함.
 
 ### `s/trip-maker.md` — `출장·병원·모임 비서 v1.0` (2026-12-27 추가)
-- Frontmatter: `slug: trip-maker`, `version: "1.0"`, `status: draft`(2026-12-27 초안 작성 · `mini-app create`·`store-draft` 미실행), `storage_key_count: 9`, `prompt_count: 6`, `app_sha256: 059c4f7d…7acb8`, `schema_version: pickle-app-doc/1`, `meta_key: pickle_meta_doc`.
+- Frontmatter: `slug: trip-maker`, `version: "1.0"`, `status: draft`(2026-12-27 초안 작성 · `mini-app create`·`store-draft` 미실행), `storage_key_count: 9`, `prompt_count: 6`, `app_sha256: e166ef41…ded6`, `schema_version: pickle-app-doc/1`, `meta_key: pickle_meta_doc`.
 - 앱 데이터 키 9개(`trip_sample_chk_*` 7 + `trip_sample_route` + `trip_template_spec_v1`) + 표준 키 `pickle_meta_doc`. 첫 H2 `AI Quick Reference (비서 전용 빠른 참조)` 포함. 고정 H2 6개(`AI Quick Reference` → `Purpose & Non-Goals` / `Storage Keys & Schema` / `prompt: Contracts` / `Operating Rules` / `Changelog`) 유지.
 - 요약·가는길·식사·일정·오는길 5탭 예시(가상)로 하루 동선을 보여 주고, 버튼 한 번으로 내 일정에 맞는 전용 동선 미니앱을 새로 뽑아 쓰는 읽기 전용 템플릿(피클 쓰기 키 없음).
 
@@ -65,7 +65,7 @@ pickle-app-docs-poc/                 # → 저장소 alsrkdlqj/pickle-app-docs �
 - `schema_version: 1`, `base_url: https://alsrkdlqj.github.io`, `docs_base_url: https://alsrkdlqj.github.io/pickle-app-docs`, `repo`, `docs_path_pattern: s/{slug}.md`, `meta_doc_key: pickle_meta_doc`, `updated_at: 2026-12-27`, `apps[]`.
 - `apps[0]`(`onewon`): `slug`, `title`, `subtitle`, `version`, `path: s/onewon.md`, `url`, `sha256`(= **`s/onewon.md` 파일의 실제 해시** `87f70226…3a8f`), `app_sha256`(= `build/index.html` 해시 `456fc167…b975`), `summary_1line`, `storage_key_count: 29`, `prompt_count: 5`, `status: published`, `status_note`, `updated_at`.
 - `apps[1]`(`dca-simulator`): `version: 1.3.0`, `path: s/dca-simulator.md`, `sha256: 7eb0c444…b457`, `app_sha256: 13fb8198…5e86`, `storage_key_count: 3`, `prompt_count: 3`, `status: published`.
-- `apps[2]`(`trip-maker`): `version: 1.0`, `path: s/trip-maker.md`, `sha256: 380d6355…0144f`, `app_sha256: 059c4f7d…7acb8`, `storage_key_count: 9`, `prompt_count: 6`, `status: draft`, `status_note: 2026-12-27 초안 작성(pickle-app-doc/1). mini-app create·store-draft 미실행 상태`.
+- `apps[2]`(`trip-maker`): `version: 1.0`, `path: s/trip-maker.md`, `sha256: 380c435a…b609`, `app_sha256: e166ef41…ded6`, `storage_key_count: 9`, `prompt_count: 6`, `status: draft`, `status_note: 2026-12-27 초안 작성(pickle-app-doc/1). mini-app create·store-draft 미실행 상태`.
 - `sha256`는 `path`/`url`이 가리키는 **문서 파일**의 해시, 앱 본체 해시는 `app_sha256`이다(문서 frontmatter의 `sha256`은 앱 본체 해시 — 서로 역할이 다름).
 
 ### `snippet.html` — 표준 HTML 2중 결합 스니펫 (값 채움: onewon)

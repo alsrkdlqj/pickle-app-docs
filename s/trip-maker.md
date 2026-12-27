@@ -11,7 +11,7 @@ updated_at: 2026-12-27
 docs_url: https://alsrkdlqj.github.io/pickle-app-docs/s/trip-maker.md
 meta_key: pickle_meta_doc
 storage_keys: [pickle_meta_doc, trip_sample_chk_up_train, trip_sample_chk_subway, trip_sample_chk_meeting, trip_sample_chk_lunch, trip_sample_chk_return_go, trip_sample_chk_dinner, trip_sample_chk_down_train, trip_sample_route, trip_template_spec_v1]
-app_sha256: 059c4f7d3b99d23023f44b1138e5539d67b7e15321cde064a28a632b8707acb8
+app_sha256: e166ef412a04aa9574f547cbf5bc10feda088c1dd350989f36f031152955ded6
 storage_key_count: 9
 prompt_count: 6
 status: "draft"
@@ -198,7 +198,7 @@ status: "draft"
 | 1 | 히어로 `? 설명` (표준 스니펫) | 정적 | 36 | 43 | 설명서 응대(앱 본체 `prompt_count` 제외, 스니펫 +1) |
 | 2 | 히어로 `이 폼으로 내 동선 만들어 줘` | 정적 | 97 | 104 | 4단계 인터뷰 → 확인 → 별도 새 미니앱 제작 |
 | 3 | 가는길 `지연·도착 확인` | 정적 | 60 | 67 | 상행 열차 지연·서울역 도착 시간 확인 |
-| 4 | 식사 `추천받기` | 정적 | 62 | 69 | 끼니·입맛을 먼저 물어보고 근처 식당 추천 |
+| 4 | 식사 `추천받기` | 정적 | 75 | 82 | 예시 안내 + 새 일정 앱 제작 후 추천받을 끼니·입맛 메모 |
 | 5 | 일정 `일정 변경 요청` | 정적 | 63 | 70 | 회의 시간·장소 변경을 일정 카드에 반영 |
 | 6 | 오는길 `지연 · 다시 계산` | 정적 | 60 | 67 | 일정 지연 시 지금 시각 기준 막차까지 하행 재계산 |
 | 7 | 오는길 `하차 알림 걸어 줘` | 정적 | 47 | 54 | 서울역 도착 전 하차 알림을 채팅 알림으로 예약 |
@@ -232,8 +232,8 @@ status: "draft"
 
 #### 4. `추천받기` — 정적 (`#mealSuggestBtn`, 식사)
 
-- 원문: `이 앱(출장·병원·모임 비서) 식사 탭 기준으로 판교역 근처 식당을 추천해 줘. 끼니와 입맛을 먼저 물어봐 줘.`
-- 기대 동작: 끼니(아침·점심·저녁·카페·간식)와 입맛을 먼저 물어보고 식당 후보를 가격·브레이크타임·혼밥 여부와 함께 제안한다. 지도는 정적 `<a href>`로 붙인다.
+- 원문: `이 앱(출장·병원·모임 비서) 식사 탭은 예시야. 내 일정 앱을 만든 뒤에 근처 식당을 추천받고 싶어. 끼니와 입맛만 먼저 적어 둘까?`
+- 기대 동작: `식사` 탭은 가상 예시 화면이므로, 미리 예약된 곳과 메뉴가 있으면 알려 주고 그렇지 않으면 새로 만들어진 내 일정 미니앱에서 정하거나 추천받을 수 있음을 안내한다. 원하면 끼니(아침·점심·저녁·카페·간식)와 입맛만 먼저 메모해 둔다. 지도는 새 앱에서 정적 `<a href>`로 붙인다.
 
 #### 5. `일정 변경 요청` — 정적 (`#scheduleChangeBtn`, 일정)
 
