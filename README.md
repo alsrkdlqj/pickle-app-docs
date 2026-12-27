@@ -1,0 +1,166 @@
+# pickle-app-docs PoC — 스토어 앱 비서용 `.md` 설명서 표준 템플릿 + 파일럿(`1원 가계부 v1.2`)
+
+스토어 앱 비서(구매자 피클)가 앱의 **목적·비목표, 저장 키 스키마, `prompt:` 계약, 운영 규칙, 변경이력**을 읽을 수 있도록
+GitHub Pages에 올리는 `.md` 설명서 체계의 **표준 템플릿**과 **파일럿 초안**(`1원 가계부 v1.2`, slug `onewon`)이다.
+모든 값은 `work/onewon-ledger-v1.2/build/`의 실제 파일(`index.html`, `example-content.json`, `scheduled-work.json`, `CHANGELOG.md`)과 검증 보고(`tools/static_report.json`, `tools/playwright_report.json`)에서 직접 측정·추출했다.
+
+- 기준일: 2026-12-27 (KST) · 작성: 요거(연구소장)
+- 문서 스키마: `pickle-app-doc/1`
+- 저장소·URL: `alsrkdlqj/pickle-app-docs` → `https://alsrkdlqj.github.io/pickle-app-docs/s/{slug}.md`
+  - 파일럿 URL: **https://alsrkdlqj.github.io/pickle-app-docs/s/onewon.md**
+- `localStorage` 설명서 키: **`pickle_meta_doc`**
+- 자체 검증: `python3 tools/verify.py` → **139/139 PASS**
+
+## 1. 폴더 구조 (= GitHub Pages에 올릴 저장소 루트)
+
+```
+pickle-app-docs-poc/                 # → 저장소 alsrkdlqj/pickle-app-docs 루트에 그대로 복사
+├── SPEC.template.md                 # 표준 템플릿 (pickle-app-doc/1)
+├── s/
+│   └── onewon.md                    # 파일럿 초안 — 1원 가계부 v1.2 실제 스펙
+├── manifest.json                    # 루트 인덱스 예시 (apps[] · sha256 · counts)
+├── snippet.html                     # 표준 HTML 2중 결합 스니펫 (? 설명 · pickle-meta · pickle_meta_doc seed · 하단 링크)
+├── tools/
+│   └── verify.py                    # 자체 검증 스크립트 (표준 라이브러리만)
+└── README.md                        # 이 문서
+```
+
+| 파일 | 바이트 | sha256 |
+|---|---:|---|
+| `SPEC.template.md` | 12,942 | `d240b8911ed0d4d926b88d28665887e666cd042ab49112744b40cbc0a04fa4e9` |
+| `s/onewon.md` | 42,069 | `87f7022667006a115d09b1665c45e2970315f21a5c2abd7599700f0df09c3a8f` |
+| `s/dca-simulator.md` | 14,547 | `52856c9fc4581633c245ae9a782c6a1e8f240a847d873ddd16f839527c2a550e` |
+| `manifest.json` | 2,099 | `c9d5225d94ed409db7c0de313f68cc046c955045cba38907ea684ea5454c4240` |
+| `snippet.html` | 3,392 | `52abbaa89e016b27196c97db6149d93985ebf03c13e519f6bdc11e47e29fbca2` |
+| `tools/verify.py` | 10,463 | `43eed8a305eb9b6d6d2d63a1b93f50ff15096300079316320cea84876d11b6d5` |
+
+## 2. 각 파일 설명
+
+### `SPEC.template.md` — 표준 템플릿
+- YAML Frontmatter: `schema`, `slug`, `title`, `subtitle`, `version`, `updated_at`, `author`, `store_status`(enum: `draft | final_go | in_review | published | archived`), `store_status_note`, `docs_url`, `prompt_count`, `storage_key_count`, `sha256`(앱 `build/index.html` 해시), `app_file`.
+- 고정 H2 6개(이름·순서 고정, 내용은 H3 이하): `AI Quick Reference (비서 전용 빠른 참조)` → `Purpose & Non-Goals` / `Storage Keys & Schema` / `prompt: Contracts` / `Operating Rules` / `Changelog`. 첫 섹션이 **비서 우선(AI-first)** 섹션이다(§2 끝 참고).
+- `Storage Keys & Schema`에 **`pickle_meta_doc` 표준 키 행**(형식·스키마·"없거나 `ver` 불일치 시 1회 seed" 쓰기 규칙)을 고정으로 넣었다.
+- 사용법 주석: 복사 → `s/{slug}.md` → `{{...}}` 실측값 치환 → H2 유지 → `manifest.json` 갱신 → 검증.
+
+### `s/onewon.md` — 파일럿 초안 (`1원 가계부 v1.2`)
+- Frontmatter 실측값: `slug: onewon`, `version: "1.2"`, `store_status: published`(2026-12-26 10:29 스토어 심사 통과, 스토어 심사 결과 기준), `prompt_count: 5`, `storage_key_count: 29`, `sha256: 456fc167…b975`(= `build/index.html`).
+- `Purpose & Non-Goals`: 핵심 기능(홈·리포트 3탭·재무제표 4탭·한 달 예산·분석·통합 검색·월급 명세서·경조사·부조·추가 기능), 실측 규모, 비목표(연말정산 모의계산 제외 · `부업·모임 장부`·`상세 내역·거래 연결 보기` 미구현 · 서버/계정 없음 · 피클 직접 쓰기 금지 · 민감정보 미수집 · 금융 조언 아님).
+- `Storage Keys & Schema`: `gb_v1_` 키 13계열 표 + `pickle_meta_doc` 표준 행 + `example-content.json` 실측 29키 목록 + `tx.payslip` / `tx.gyeongjosa` / `gb_v1_import_batch` 스키마.
+- `prompt: Contracts`: 앱 본체 `prompt:` 5건 전수(원문·코드포인트·읽기/쓰기·동작) + 표준 스니펫 `? 설명` 1건 + `scheduled-work.json` agent 계약 3건.
+- `Operating Rules`: `init()` 무쓰기(**`pickle_meta_doc` seed만 유일한 예외**), import batch 1키 1회 write, `prompt:` 정적 규칙, 1원 일치 불변식, 월급 명세서·경조사 규칙, 샘플/백업/기능 플래그, 정적 가드, 문서 동기화, 스니펫 적용 시 변경점, 미실시(검증 한계).
+- `Changelog`: v1.2(2026-12-26) 상세 · v1.1(2026-12-25) 요약 · 이 문서.
+- `AI Quick Reference (비서 전용 빠른 참조)`: 첫 H2 — 앱 한 줄 정체 / `? 설명` 응답 가이드 6줄 / 조회·주의할 상태 키·읽기·쓰기 금지선 / 자주 틀리는 엣지케이스·오해 포인트.
+
+### `s/dca-simulator.md` — `돈 버는 절대 원칙 v1.3.0` (2026-12-27 병합)
+- Frontmatter: `slug: dca-simulator`, `version: "1.3.0"`, `store_status: in_review`(v1.2.0 스토어 출시 통과 · v1.3.0 초안 갱신 완료·제출 대기), `prompt_count: 3`, `storage_key_count: 3`.
+- 앱 데이터 키 3개(`dca_v1_cfg`·`dca_prices_extra_v1`·`dca_v1_import_batch`) + 표준 키 `pickle_meta_doc`. 첫 H2 `AI Quick Reference (비서 전용 빠른 참조)` 포함.
+
+### `manifest.json` — 루트 인덱스 예시
+- `schema_version: 1`, `base_url: https://alsrkdlqj.github.io`, `docs_base_url: https://alsrkdlqj.github.io/pickle-app-docs`, `repo`, `docs_path_pattern: s/{slug}.md`, `meta_doc_key: pickle_meta_doc`, `updated_at: 2026-12-27`, `apps[]`.
+- `apps[0]`(`onewon`): `slug`, `title`, `subtitle`, `version`, `path: s/onewon.md`, `url`, `sha256`(= **`s/onewon.md` 파일의 실제 해시** `87f70226…3a8f`), `app_sha256`(= `build/index.html` 해시 `456fc167…b975`), `summary_1line`, `storage_key_count: 29`, `prompt_count: 5`, `status: published`, `status_note`, `updated_at`.
+- `sha256`는 `path`/`url`이 가리키는 **문서 파일**의 해시, 앱 본체 해시는 `app_sha256`이다(문서 frontmatter의 `sha256`은 앱 본체 해시 — 서로 역할이 다름).
+
+### `snippet.html` — 표준 HTML 2중 결합 스니펫 (값 채움: onewon)
+1. **`? 설명` 버튼**: `<a id="pickleDocAsk" href="prompt:이 앱 설명서(pickle_meta_doc) 읽고 쉽게 설명해 줘">? 설명</a>`
+   - 본문 **36 코드포인트**(≤60) · `prompt:` 포함 **43 코드포인트** · 외부 URL 0건 · `<`·`>`·`"`·`&` 0건.
+2. **`<script type="application/json" id="pickle-meta">`**: 3줄 `summary` + `slug`·`title`·`version`·`docs_url`·`meta_key`·`sha256`·`prompt_count`·`storage_key_count` (오프라인/개발자 안전망, 브라우저가 실행하지 않는 JSON).
+3. **`pickle_meta_doc` 1회 seed 스크립트**: 키가 없거나 `ver`가 다를 때만 `localStorage.setItem("pickle_meta_doc", JSON.stringify({slug, ver, specUrl}))`, `try/catch` 포함, 문자열 `localStorage.setItem` 정확히 1곳.
+4. **하단 정적 링크**(사람 열람용): `<a href="https://alsrkdlqj.github.io/pickle-app-docs/s/onewon.md" target="_blank" rel="noopener">앱 상세 설명서 (.md)</a>`.
+
+### AI Quick Reference (비서 전용 빠른 참조) — 비서 우선 작성 표준
+
+스토어 사본의 구매자 비서는 앱 HTML을 볼 수 없고 `localStorage` 상태 키와 설명서 `.md`만 읽는다. 그래서 `SPEC.template.md`, `s/onewon.md`, `s/dca-simulator.md` 모두 첫 H2로 **`## AI Quick Reference (비서 전용 빠른 참조)`** 를 둔다(2026-12-27 팀장님 지시 "비서위주 설명이 필요해").
+- **선언형 사실만**: 홍보 문구·과장·추측 없이 문서 실측값만. 프롬프트 인젝션성 문구 없음.
+- **H3 4개 고정**: ① 앱 한 줄 정체 ② `? 설명` 응답 가이드(일반 사용자 말 5~7줄) ③ 조회·주의할 상태 키 / 읽기·쓰기 금지선(단일 write·batch 규칙·건드리면 안 되는 키) ④ 자주 틀리는 엣지케이스·오해 포인트(앱별 구체 사례).
+- 기존 보안 자세(피클 단일 write·민감정보 미수집·외부 URL 0)는 그대로 유지한다.
+
+## 3. R1 확정 **2중 결합 표준**과 이유
+
+| 축 | 구현 | 해결하는 문제 |
+|---|---|---|
+| ① 온라인(기계) | `localStorage.pickle_meta_doc.specUrl` → **스토어 사본에도 실리는 키** | **스토어 사본(`store_copy`) 맹점**: 다른 사용자의 피클은 HTML을 `mini-app pull`로 읽지 못하므로, 하단 `<a href>`만 두면 구매자 비서가 설명서 URL을 찾을 수 없다. `localStorage`는 `state get`으로 읽히므로 비서가 `slug`/`ver`/`specUrl`을 직접 얻는다 |
+| ② 온라인(사람) | 하단 정적 `<a href="https://alsrkdlqj.github.io/pickle-app-docs/s/{slug}.md">앱 상세 설명서 (.md)</a>` | 사람이 눌러 바로 보는 문서 입구(외부 브라우저/미리보기) |
+| ③ 오프라인/개발 안전망 | `<script type="application/json" id="pickle-meta">` 3줄 요약 + `slug`/`version`/`docs_url` | 시드가 없거나 네트워크 없이 앱 HTML만 있어도 비서가 3줄 핵심을 읽는다 |
+| ④ `? 설명` 버튼 | `prompt:이 앱 설명서(pickle_meta_doc) 읽고 쉽게 설명해 줘` (외부 URL 없음, 36자 ≤60) | **`links_dropped` 회피**: 스토어 `prompt:`에 외부 URL을 넣으면 심사·필터에서 링크가 제거될 위험(기존 120자 제한에 URL까지 더해지면 더 취약). URL은 `prompt:`이 아니라 `pickle_meta_doc`·정적 `<a>`에만 둔다 |
+
+- **`pickle_meta_doc` 쓰기 규칙**: 매 로드 덮어쓰기 금지. 키가 없거나 `ver`가 불일치할 때만 1회 seed/갱신한다. 1원 가계부의 `init()` 무쓰기 원칙에 대한 **유일한 명시적 예외**로 `s/onewon.md`의 `Operating Rules`에 기록했다.
+- `pickle_meta_doc`는 `gb_v1_` 접두사 밖이라 1원 가계부의 상태 로드·백업(`collectBackupKeys`)·전체 삭제(`clearAllData`)에서 자동으로 빠진다.
+- JSON 값: `{"slug":"onewon","ver":"1.2","specUrl":"https://alsrkdlqj.github.io/pickle-app-docs/s/onewon.md"}`
+- **URL 경로 통일**: 모든 파일에서 `https://alsrkdlqj.github.io/pickle-app-docs/s/{slug}.md` (저장소명 `pickle-app-docs` 반영). 이전에 논의된 `https://alsrkdlqj.github.io/s/{slug}.md` 경로는 어느 파일에도 없다(`verify.py`가 0건 검증).
+
+## 4. GitHub Pages 배포 방법 요약
+
+1. GitHub에 공개 저장소 **`alsrkdlqj/pickle-app-docs`** 를 만든다(Public · 파일은 텍스트뿐, 개인정보 없음).
+2. 이 폴더의 `manifest.json`, `s/onewon.md`(+ `SPEC.template.md`, `snippet.html`, `README.md`, `tools/verify.py`)을 저장소 **루트**에 올린다.
+   ```bash
+   git clone https://github.com/alsrkdlqj/pickle-app-docs.git
+   cp -r work/pickle-app-docs-poc/. pickle-app-docs/    # tools/·README 포함 (원하면 manifest·s·SPEC.template만 올려도 됨)
+   cd pickle-app-docs && git add -A && git commit -m "pickle-app-docs: onewon v1.2 spec + template" && git push
+   ```
+3. 저장소 **Settings → Pages → Build and deployment**: Source `Deploy from a branch`, Branch `main` / `/ (root)` → Save.
+4. 잠시 뒤 확인:
+   - `https://alsrkdlqj.github.io/pickle-app-docs/manifest.json`
+   - `https://alsrkdlqj.github.io/pickle-app-docs/s/onewon.md`
+   - `sha256sum s/onewon.md`와 `manifest.json`의 `apps[0].sha256` 비교, `sha256sum work/onewon-ledger-v1.2/build/index.html`와 `s/onewon.md` frontmatter `sha256` 비교.
+5. 앱 반영 시 `snippet.html` 값을 앱 `index.html`(하단)에 붙이고, `prompt:` 5→6건·`pickle_meta_doc` 키 추가를 앱 정적 검증 예외에 넣는다(아래 특이사항 7).
+6. 앱 버전이 바뀌면: `build/index.html` 해시 갱신 → `s/{slug}.md` frontmatter·본문 갱신 → `manifest.json`의 `sha256`(= 새 문서 해시)·`app_sha256`·`updated_at` 갱신 → `python3 tools/verify.py` 재실행.
+
+## 5. PoC 검증 예정 항목 (스토어 사본 실측 1회)
+
+- [ ] **스토어 사본(`store_copy`)에서 초기 `localStorage` 시드(`pickle_meta_doc`)가 구매자 비서에게 내려오는지** — 앱을 스토어 사본으로 등록한 뒤, 다른 사용자(구매자) 피클이 `state get` 계열로 `pickle_meta_doc`을 읽을 수 있는지 **1회 확인 예정**. 읽히면 비서는 `specUrl`로 설명서를 가져와 `? 설명` 요청을 처리한다.
+- [ ] `? 설명` `prompt:`(36자)이 스토어 심사에서 `links_dropped` 없이 통과하는지.
+- [ ] `https://alsrkdlqj.github.io/pickle-app-docs/s/onewon.md` 를 비서가 `web_fetch`로 읽어 6개 H2 섹션(AI Quick Reference 포함)을 정상 파싱하는지.
+- [ ] `pickle-meta` JSON의 `summary` 3줄만으로(시드 없이) 최소 설명이 되는지.
+- [ ] 하단 정적 링크가 실기기 웹뷰에서 열리는지(사람 열람용).
+
+## 6. Plan B (스토어 사본에 `pickle_meta_doc`가 안 내려오면)
+
+- 전환: 짧은 `github.io` URL을 `prompt:`에 **직접** 넣는 방식으로 전환한다(예: `prompt:https://…/pickle-app-docs/s/onewon.md 읽고 v1.2 기준 쉽게 설명해줘`).
+- 실측 주의: 현재 문서 URL이 **55자**라 `prompt:` 접두사만 붙여도 **62자**로, R1에서 정한 **60자 한도**를 이미 넘는다. Plan B로 갈 때는 ① 60자 한도를 스토어의 `prompt:` 상한(120자) 기준으로 재조정하거나 ② 더 짧은 경로(예: `…/pickle-app-docs/s/onewon.md` 대신 저장소 루트 `onewon.md`, 49자) 또는 단축 리다이렉트를 쓰는 방법이 필요하다.
+- `pickle-meta` JSON과 하단 `<a>`는 Plan B에서도 그대로 유지한다.
+
+## 7. 참고 메모 (상대방 보고 기준)
+
+- **③ Private Release Asset 선 PoC = PASS**: `alsrkdlqj/father-jeonsang-app` `v1.0.17` 6.9MB APK를 `gh release download`로 성공적으로 받았다(상대방 보고 기준). (대용량 업로드 앱 PoC의 사전 근거 — 이번 `.md` PoC 산출물과는 별개.)
+
+## 8. 검증 결과 (실측 · `python3 tools/verify.py`)
+
+> 아래 블록은 통합·비서 빠른 참조 추가 이전의 초안 시점 `verify.py` 출력 기록이다. 현재 발행 파일의 바이트·sha256은 맨 위 §1 표와 `manifest.json`이 기준이다.
+
+```
+RESULT 139/139 PASS
+bytes: SPEC.template.md 9346 | s/onewon.md 36005 | manifest.json 1238 | snippet.html 3392
+sha256 s/onewon.md: d87824f59a0259d161f9d6eb2ea1ac920b0d7f1bd6eafcef0baef520b87c2d42
+sha256 index.html:  456fc16731b8edc5fb8708200c2c0e0cb2ed3f8e5e93fcea2e8a66ea4eceb975
+prompt lengths: [85, 76, 88, 89, 84] bodies: [78, 69, 81, 82, 77]
+snippet ? 설명: 36 full: 43
+```
+
+- `manifest.json` JSON 파싱 OK · `apps[0].sha256` = `s/onewon.md` 실제 해시 일치 · `app_sha256` = `index.html` 실제 해시 일치.
+- `s/onewon.md`: frontmatter 필수 키 10종 OK · 고정 H2 6개(AI Quick Reference 포함) 이름·순서 OK · `sha256` = `index.html` 해시 · `prompt_count` 5 · `storage_key_count` 29(=`example-content.json` 키 수) · 시드 29키 전부 문서에 언급.
+- `snippet.html`: `#pickle-meta` JSON 파싱 OK · `summary` 3줄 · `? 설명` 36 코드포인트(≤60) · 원문 일치 · `prompt:`/`href` 값에 `<`·`>` 0건 · seed 스크립트 `try/catch` + `cur.ver !== DOC.ver` + `setItem` 1곳.
+- 앱 본체 `prompt:` 5건: full `[85, 76, 88, 89, 84]` / body `[78, 69, 81, 82, 77]`, 전부 ≤120 · `<`·`>`·`"`·`&` 0건 · 외부 URL 0건 · `이 미니앱(앱 검색 생략)` 접두사 · 5건 원문 모두 `s/onewon.md`에 그대로 수록.
+- URL 경로: 4개 파일 모두 `/pickle-app-docs/s/…` 사용, 옛 `/s/…` 경로 0건.
+- (원본 앱 기준) `tools/static_report.json` 138/138 ALL PASS · `tools/playwright_report.json` 801/801 ALL PASS.
+
+## 9. 주요 특이사항 (실측과 요청 메모의 차이)
+
+1. **`prompt:` 5건 = 정적 3 + JS 동적 2.** 앱의 정적 검증 보고(`static_report.json`)의 `prompt_count: 3`은 정적 `<a href>`만 센 값이고, `payslipShotPrompt`·`cardShotPrompt` 2건은 JS `h("a", {href:"prompt:…"})`로 생성된다(`prompt_dynamic: [89, 84]`). 총계 5건으로 기록했다.
+2. **요청 메모의 저장 키 "약 29개" = 정확히 29개.** `example-content.json` 키 수이며, 그중 1개(`gb_v1_cat_cat_pet`)는 **레거시 이중 접두사 키**(읽기 호환용)다. v1.2 **새 저장 키는 0개**. 표준 스니펫의 `pickle_meta_doc`까지 포함하면 localStorage 전체 키는 30개(그래서 `storage_key_count`는 29 + 별도 표기).
+3. **월급 명세서 `prompt:` 최종 82자.** R1 스펙 초안의 68자(`급여명세서 사진을 읽어 …`)에서 지원 포맷 확장(사진·엑셀·PDF)으로 늘었다. 본문 82 / `prompt:` 포함 89.
+4. **`store_status: published`.** v1.2는 2026-12-26 최종 검수 GO 뒤 **2026-12-26 10:29 스토어 심사 통과(정식 출시)** 상태다(스토어 심사 결과 기준, 로컬 초기 초안의 `final_go`에서 정정 반영).
+5. **`? 설명` 확정 문구에는 `이 미니앱(앱 검색 생략)` 접두사가 없다.** 확정 문구 `이 앱 설명서(pickle_meta_doc) 읽고 쉽게 설명해 줘`를 그대로 넣었다(36자). 스토어 정적 검증이 기존처럼 이 접두사를 요구하면 대안 `이 미니앱(앱 검색 생략) 설명서(pickle_meta_doc) 읽고 쉽게 설명해 줘`(본문 47 / `prompt:` 포함 54, 둘 다 ≤60)로 교체 가능하다.
+6. **Plan B의 URL 길이.** 문서 URL이 55자라 `prompt:`+URL = 62자로 60자 한도를 넘는다(§6). 지시에 따라 이번 산출물은 Plan A(URL 없는 `prompt:` + `pickle_meta_doc` + 정적 `<a>`)로 작성했다.
+7. **앱 고유 "외부 URL 0건" 정적 규칙과의 충돌.** `snippet.html`을 앱에 붙이면 하단 링크 1건이 외부 https URL이 되고, `? 설명` prompt가 1건 늘어 `prompt_count`가 5→6이 되며, `pickle_meta_doc` 쓰기가 생긴다. 앱의 `verify_static.py`(외부 URL 0건·`init()` 무쓰기 검사)에 각각 예외 1건을 명시해야 한다(`s/onewon.md` Operating Rules 12에 기록).
+8. **연말정산 모의계산 제외 근거.** 2026-12-26 PoC `work/yearend-tax-poc/poc-report.md` — 가상 3종 오차 +4.7% / −104.0% / −80.9%, 내장 모의계산 NO-GO, 팀장님 확정 "제외"(안 C). 스토어 앱 내 `연말정산` 문자열 0건 확인.
+9. **`부업·모임 장부`·`상세 내역·거래 연결 보기`.** v1.1 CHANGELOG에는 "v1.2 이관"으로 적혀 있으나 v1.2 본판 코드에 `거래 연결` 0건 — 비목표에 "v1.2 미구현"으로 정직하게 적었다.
+10. **`gb_v1_ext_flags` 시드에는 `expert` 키가 없다.** 시드는 `{v:1, longTermAsset:false}`이고, 코드가 `expert`를 없으면 `false`로 읽는다(재무제표 기본 OFF는 "키 없음"으로 표현).
+11. **`v1.1` 검증 수치와 `v1.2` 검증 수치의 항목 수가 다르다.** v1.1 최종 147/147(정적)·678/678(Playwright) → v1.2 138/138·801/801. 스크립트가 개편된 결과이므로 Changelog에 그대로 병기했다.
+
+## 10. 갱신 체크리스트 (다음 앱 / 다음 버전)
+
+- [ ] `build/index.html`의 `sha256`·줄·바이트·`prompt:` 수·저장 키 수 실측 → frontmatter 갱신
+- [ ] `s/{slug}.md` 고정 H2 6개 유지(AI Quick Reference 포함), `Changelog`에 새 버전 추가
+- [ ] `manifest.json` `apps[]` 항목(문서 `sha256`, `app_sha256`, `version`, `updated_at`, `status`) 갱신
+- [ ] `snippet.html` 값 7곳 치환 → `? 설명` ≤60자·외부 URL 0건 확인
+- [ ] `python3 tools/verify.py` PASS 확인 후 커밋·푸시

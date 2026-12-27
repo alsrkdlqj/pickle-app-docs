@@ -1,0 +1,65 @@
+<!--
+  pickle-app-docs 표준 HTML 2중 결합 스니펫 (snippet.html) · schema: pickle-app-doc/1
+  ---------------------------------------------------------------------------
+  값이 채워진 예시는 파일럿 `onewon`(1원 가계부 v1.2) 기준입니다.
+  다른 앱에 쓸 때는 아래 7곳만 바꾸면 됩니다.
+    slug          onewon  -> {slug}
+    title         1원 가계부 -> {title}
+    version       1.2     -> {x.y}
+    docs_url      https://alsrkdlqj.github.io/pickle-app-docs/s/onewon.md
+                  -> https://alsrkdlqj.github.io/pickle-app-docs/s/{slug}.md
+    sha256        456fc167... -> 그 앱 build/index.html 의 sha256
+    prompt_count  5       -> 그 앱의 prompt: href 수 (정적+동적)
+    storage_key_count 29  -> 그 앱 스토어 시드(example-content.json) 키 수
+    summary       3줄 요약 -> 그 앱의 실제 사실 3줄
+  검증 규칙: prompt: 에 외부 URL 0건 · 60 코드포인트 이하 · < > " & 0건 · href 에 < > 0건.
+  이 스니펫은 ① `? 설명` 버튼 ② pickle-meta JSON ③ pickle_meta_doc 1회 seed 스크립트
+  ④ 하단 정적 설명서 링크(사람 열람용) 로 이루어집니다.
+-->
+
+<!-- ① ? 설명 버튼 — 외부 URL 없이 36 코드포인트(≤60). prompt: 포함 43 코드포인트. -->
+<a class="pickle-doc-ask" id="pickleDocAsk" href="prompt:이 앱 설명서(pickle_meta_doc) 읽고 쉽게 설명해 줘">? 설명</a>
+
+<!-- ② 오프라인/개발자 안전망 — 3줄 핵심 요약 + slug/version/docs_url 내장 (브라우저가 읽지 않는 application/json) -->
+<script type="application/json" id="pickle-meta">
+{
+  "slug": "onewon",
+  "title": "1원 가계부",
+  "version": "1.2",
+  "docs_url": "https://alsrkdlqj.github.io/pickle-app-docs/s/onewon.md",
+  "meta_key": "pickle_meta_doc",
+  "sha256": "456fc16731b8edc5fb8708200c2c0e0cb2ed3f8e5e93fcea2e8a66ea4eceb975",
+  "prompt_count": 5,
+  "storage_key_count": 29,
+  "summary": [
+    "1원 가계부 v1.2 — 카드까지 1원도 안 틀리는 가계부. 통장·카드·대출·자산·고정지출·예산·목표·재무제표(4탭)를 한 기기에서.",
+    "v1.2 신규: 월급 명세서(tx.payslip)·경조사·부조(tx.gyeongjosa)는 거래 1건에 내장, 새 저장 키 0개.",
+    "저장 키는 gb_v1_* 29개. 피클은 gb_v1_import_batch 1키 1회 write, 실제 반영은 사용자 배너 1탭."
+  ]
+}
+</script>
+
+<!-- ③ pickle_meta_doc 1회 seed — 키가 없거나 ver가 다를 때만 저장(매 로드 덮어쓰기 금지 · try/catch).
+     init() 무쓰기 원칙의 유일한 명시적 예외. -->
+<script>
+(function () {
+  try {
+    var KEY = "pickle_meta_doc";
+    var DOC = {
+      slug: "onewon",
+      ver: "1.2",
+      specUrl: "https://alsrkdlqj.github.io/pickle-app-docs/s/onewon.md"
+    };
+    var cur = null;
+    try { cur = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { cur = null; }
+    if (!cur || typeof cur !== "object" || cur.ver !== DOC.ver) {
+      localStorage.setItem(KEY, JSON.stringify(DOC));
+    }
+  } catch (e) {}
+})();
+</script>
+
+<!-- ④ 하단 정적 설명서 링크 — 사람 열람용. prompt: 안에는 URL을 넣지 않는다. -->
+<footer class="pickle-doc-footer">
+  <a class="pickle-doc-link" id="pickleDocLink" href="https://alsrkdlqj.github.io/pickle-app-docs/s/onewon.md" target="_blank" rel="noopener">앱 상세 설명서 (.md)</a>
+</footer>
