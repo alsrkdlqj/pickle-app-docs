@@ -40,6 +40,22 @@
       "status": "published",
       "status_note": "v1.2.0 2026-12-26 20:05 · v1.3.0 2026-12-26 20:42:55 스토어 심사 통과(정식 출시, 스토어 심사 결과 기준)",
       "updated_at": "2026-12-27"
+    },
+    {
+      "slug": "trip-maker",
+      "title": "출장·병원·모임 비서",
+      "subtitle": "먼 곳에 다녀오시나 봐요?",
+      "version": "1.0",
+      "path": "s/trip-maker.md",
+      "url": "https://alsrkdlqj.github.io/pickle-app-docs/s/trip-maker.md",
+      "sha256": "380d63557b5dc4fc8cd09c7538aa95c4f44b3329602e659942dec28fe800144f",
+      "app_sha256": "059c4f7d3b99d23023f44b1138e5539d67b7e15321cde064a28a632b8707acb8",
+      "summary_1line": "출장·병원·모임 같은 하루 동선을 요약·가는길·식사·일정·오는길 5탭 예시로 보여 주고, 버튼 한 번으로 내 일정에 맞는 전용 동선 미니앱을 새로 뽑아 쓰는 기본 폼.",
+      "storage_key_count": 9,
+      "prompt_count": 6,
+      "status": "draft",
+      "status_note": "2026-12-27 초안 작성(pickle-app-doc/1). mini-app create·store-draft 미실행 상태",
+      "updated_at": "2026-12-27"
     }
   ]
 }
