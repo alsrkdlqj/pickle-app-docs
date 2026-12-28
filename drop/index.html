@@ -188,7 +188,7 @@ select.compact { width: auto; padding: 8px 12px; font-size: 13px; font-weight: 6
   font-family: var(--mono); font-size: 13px; word-break: break-all; overflow-wrap: anywhere;
   border: 1px dashed var(--accent);
 }
-textarea#handoff-text { margin-top: 10px; height: 78px; resize: none; font-family: var(--mono); font-size: 12px; word-break: break-all; }
+textarea#handoff-text { margin-top: 10px; height: auto; min-height: 92px; padding: 12px 12px 14px; resize: none; font-family: var(--mono); font-size: 12px; line-height: 1.65; word-break: break-all; overflow: hidden; }
 .done-meta { font-size: 12px; color: var(--muted); margin-top: 10px; overflow-wrap: anywhere; }
 
 #drops-card h2 .btn { margin-left: auto; }
@@ -808,6 +808,30 @@ textarea#handoff-text { margin-top: 10px; height: 78px; resize: none; font-famil
     return 'repo=' + repo + ' tag=' + tag + ' file=' + filename + ' size=' + size + ' sha256=' + sha256;
   }
 
+  /* GitHub Releases는 자산 이름의 공백·특수문자·비ASCII를 '.' 등으로 바꿔 올린다
+     (예: 'One UI Home.jpg' -> 'One.UI.Home.jpg'). 원래 이름 대신 크기로 실제 자산을 찾는다. */
+  function pickAsset(assets, matchSize, originalName) {
+    var list = Array.isArray(assets) ? assets : [];
+    var candidate = null;
+    var sameNameManifest = null;
+    for (var i = 0; i < list.length; i++) {
+      var asset = list[i];
+      if (!asset || typeof asset.name !== 'string') continue;
+      if (matchSize !== undefined && matchSize !== null && Number(asset.size) !== matchSize) continue;
+      if (asset.name !== 'manifest.json') {
+        if (originalName && asset.name === originalName) return asset;
+        if (!candidate) candidate = asset;
+      } else if (originalName === 'manifest.json' && !sameNameManifest) {
+        sameNameManifest = asset;
+      }
+    }
+    return candidate || sameNameManifest || null;
+  }
+
+  function findReleaseAsset(release, fileName, fileSize) {
+    return pickAsset(release && release.assets, fileSize, fileName);
+  }
+
   function startUpload() {
     if (state.upload) return;
     if (!state.file || !state.file.size) { showUploadError('파일을 먼저 골라 주세요.'); return; }
@@ -827,8 +851,8 @@ textarea#handoff-text { margin-top: 10px; height: 78px; resize: none; font-famil
     var controller = new AbortController();
     var signal = controller.signal;
     var up = {
-      tag: tag, controller: controller, branchCreated: false,
-      releaseId: null, stopWait: false, cancelled: false, done: false
+      tag: tag, controller: controller, branchCreated: false, dispatched: false,
+      releaseId: null, stopWait: false, cancelled: false, done: false, wakePoll: null
     };
     state.upload = up;
 
@@ -940,6 +964,7 @@ textarea#handoff-text { margin-top: 10px; height: 78px; resize: none; font-famil
         }, signal);
       }).then(function (res) {
         if (res.status !== 204 && !res.ok) throw new UserError('워크플로 실행 요청 실패: ' + apiError(res));
+        up.dispatched = true;
       });
     });
 
@@ -949,43 +974,135 @@ textarea#handoff-text { margin-top: 10px; height: 78px; resize: none; font-famil
       showWaitStop(true);
       var started = Date.now();
       var deadline = started + POLL_MAX_MS;
+      var polling = true;
+      var wakeRequested = false;
+      var waitTimer = null;
+      var waitResolve = null;
+      var transientRetries = 0;
+
+      function clearWaitTimer() {
+        if (waitTimer) { window.clearTimeout(waitTimer); waitTimer = null; }
+      }
+
+      function wakeWait() {
+        clearWaitTimer();
+        if (waitResolve) {
+          var fn = waitResolve;
+          waitResolve = null;
+          fn();
+        }
+      }
+
+      function pollWait(ms) {
+        return new Promise(function (resolve, reject) {
+          if (signal.aborted) { reject(abortError()); return; }
+          var settled = false;
+          function finish() {
+            if (settled) return;
+            settled = true;
+            clearWaitTimer();
+            waitResolve = null;
+            signal.removeEventListener('abort', onAbort);
+            resolve();
+          }
+          waitResolve = finish;
+          waitTimer = window.setTimeout(finish, ms);
+          function onAbort() {
+            if (settled) return;
+            settled = true;
+            clearWaitTimer();
+            waitResolve = null;
+            reject(abortError());
+          }
+          signal.addEventListener('abort', onAbort, { once: true });
+        });
+      }
+
+      function onVisibility() {
+        if (!polling || signal.aborted || up.cancelled || up.done || up.stopWait) return;
+        if (document.visibilityState !== 'visible') return;
+        wakeRequested = true;
+        wakeWait();
+      }
+
+      function stopPolling() {
+        if (!polling) return;
+        polling = false;
+        document.removeEventListener('visibilitychange', onVisibility);
+        clearWaitTimer();
+        waitResolve = null;
+        if (up.wakePoll === wakeWait) up.wakePoll = null;
+      }
+
+      document.addEventListener('visibilitychange', onVisibility);
+      up.wakePoll = wakeWait;
+
+      function nextPoll(transient) {
+        var elapsed = Math.round((Date.now() - started) / 1000);
+        if (up.stopWait) return Promise.resolve(null);
+        if (Date.now() >= deadline) {
+          if (transient) up.pollTransientTimeout = true;
+          return Promise.resolve(null);
+        }
+        if (transient) {
+          transientRetries += 1;
+          setStage('연결이 잠시 끊겼어요 · 다시 확인하는 중… (' + elapsed + '초)');
+          setProgress(100, '병합 대기 중 · ' + elapsed + '초 · 재시도 ' + transientRetries + '회');
+        } else {
+          setStage('GitHub Actions가 합치는 중이에요. 보통 20~60초 걸려요.');
+          setProgress(100, '병합 대기 중 · ' + elapsed + '초');
+        }
+        if (wakeRequested) { wakeRequested = false; return pollOnce(); }
+        return pollWait(POLL_MS).then(pollOnce);
+      }
 
       function pollOnce() {
         if (signal.aborted) throw abortError();
         if (up.stopWait) return Promise.resolve(null);
+        wakeRequested = false;
         return gh('GET', '/repos/' + repo + '/releases/tags/' + tag, undefined, signal).then(function (res) {
           if (res.ok && res.data) {
-            var assets = Array.isArray(res.data.assets) ? res.data.assets : [];
-            for (var k = 0; k < assets.length; k++) {
-              var asset = assets[k];
-              if (asset && asset.name === file.name && Number(asset.size) === file.size) return res.data;
-            }
+            var matched = findReleaseAsset(res.data, file.name, file.size);
+            if (matched) return { release: res.data, asset: matched };
+            return nextPoll(false);
           }
-          var elapsed = Math.round((Date.now() - started) / 1000);
-          if (up.stopWait) return null;
-          if (Date.now() >= deadline) return null;
-          setProgress(100, '병합 대기 중 · ' + elapsed + '초');
-          return sleep(POLL_MS, signal).then(pollOnce);
+          if (res.status === 401 || res.status === 403) throw new UserError(apiError(res));
+          if (res.status === 429 || res.status >= 500) return nextPoll(true);
+          if (res.status !== 404) throw new UserError(apiError(res));
+          return nextPoll(false);
+        }, function (err) {
+          if (signal.aborted || (err && err.name === 'AbortError')) throw abortError();
+          return nextPoll(true);
         });
       }
 
-      return sleep(POLL_MS, signal).then(pollOnce);
+      return pollWait(POLL_MS).then(pollOnce).then(function (result) {
+        stopPolling();
+        return result;
+      }, function (err) {
+        stopPolling();
+        throw err;
+      });
     });
 
-    flow.then(function (release) {
+    flow.then(function (result) {
       if (up.cancelled) return;
       showWaitStop(false);
       showProgress(false);
+      var release = result && result.release ? result.release : null;
+      var asset = result && result.asset ? result.asset : null;
       if (release) {
         up.releaseId = release.id;
         up.done = true;
         state.upload = null;
-        showDone(repo, tag, file, fileSha, release);
+        showDone(repo, tag, file, fileSha, release, asset && asset.name ? asset.name : file.name);
         toast('전달 준비 완료!');
       } else {
         state.upload = null;
-        showDone(repo, tag, file, fileSha, null);
-        setText($('done-msg'), '아직 Release가 안 보여요. Actions에서 진행 상황을 확인한 뒤 [목록 새로고침]을 눌러 보세요.');
+        showDone(repo, tag, file, fileSha, null, file.name);
+        setText($('done-msg'), up.pollTransientTimeout
+          ? '연결이 불안정해서 Release 확인을 마치지 못했어요. [목록 새로고침]으로 다시 확인해 보세요. 태그는 그대로 남아 있어요.'
+          : '아직 Release가 안 보여요. Actions에서 진행 상황을 확인한 뒤 [목록 새로고침]을 눌러 보세요.');
         toast('대기를 멈췄어요. 태그는 그대로 남아 있어요.');
       }
       updateUploadButton();
@@ -993,7 +1110,8 @@ textarea#handoff-text { margin-top: 10px; height: 78px; resize: none; font-famil
       var aborted = up.cancelled || (err && err.name === 'AbortError');
       var cleanup = Promise.resolve();
       var hadBranch = up.branchCreated;
-      if (aborted && up.branchCreated && !up.done) {
+      var canCleanup = aborted && up.branchCreated && !up.done && !up.dispatched;
+      if (canCleanup) {
         cleanup = gh('DELETE', '/repos/' + repo + '/git/refs/heads/drop-tmp/' + tag).then(function () {
           up.branchCreated = false;
         }).catch(function () { /* best effort */ });
@@ -1004,7 +1122,10 @@ textarea#handoff-text { margin-top: 10px; height: 78px; resize: none; font-famil
         showProgress(false);
         updateUploadButton();
         if (aborted) {
-          showUploadWarning('취소했어요.' + (hadBranch ? ' 임시 브랜치를 정리했어요. (Actions가 이미 합쳤다면 [목록 새로고침]에서 삭제하세요.)' : ''));
+          var cleanupMsg = '';
+          if (canCleanup) cleanupMsg = ' 임시 브랜치를 정리했어요.';
+          else if (hadBranch && up.dispatched) cleanupMsg = ' Actions가 임시 브랜치를 정리해요. 이미 합쳤다면 [목록 새로고침]에서 삭제할 수 있어요.';
+          showUploadWarning('취소했어요.' + cleanupMsg);
         } else {
           showUploadError(err instanceof UserError ? err.message : ('업로드 실패: ' + describeError(err)));
         }
@@ -1027,6 +1148,7 @@ textarea#handoff-text { margin-top: 10px; height: 78px; resize: none; font-famil
     up.stopWait = true;
     showWaitStop(false);
     setStage('대기를 멈추는 중…');
+    if (typeof up.wakePoll === 'function') up.wakePoll();
   }
 
   /* ---------- done card ---------- */
@@ -1060,21 +1182,32 @@ textarea#handoff-text { margin-top: 10px; height: 78px; resize: none; font-famil
     currentDrop = null;
   }
 
-  function showDone(repo, tag, file, sha, release) {
-    var line = handoffLine(repo, tag, file.name, file.size, sha);
+  function fitHandoffText() {
+    var ta = $('handoff-text');
+    if (!ta || $('done-card').hidden) return;
+    ta.style.height = 'auto';
+    var needed = ta.scrollHeight;
+    if (needed > 0) ta.style.height = (needed + 4) + 'px';
+  }
+
+  function showDone(repo, tag, file, sha, release, assetName) {
+    var shownName = (typeof assetName === 'string' && assetName) ? assetName : file.name;
+    var line = handoffLine(repo, tag, shownName, file.size, sha);
     currentDrop = {
-      repo: repo, tag: tag, filename: file.name, size: file.size,
+      repo: repo, tag: tag, filename: shownName, size: file.size,
       sha256: sha, releaseId: release ? release.id : null
     };
     setText($('handoff-line'), line);
     $('handoff-text').value = line;
     var expiry = expiryFromRelease(release);
     setText($('done-meta'), '파일 ' + fmtSize(file.size) + ' · 태그 ' + tag +
+      (shownName !== file.name ? ' · GitHub 자산 이름 ' + shownName + ' (원래 이름 ' + file.name + ')' : '') +
       (expiry ? ' · 만료 ' + fmtDateTime(expiry) + ' (' + remainingText(expiry, new Date()) + ')' : ''));
     setText($('done-msg'), '');
     show($('delete-now-btn'), true);
     $('delete-now-btn').disabled = false;
     show($('done-card'), true);
+    fitHandoffText();
     if ($('done-card').scrollIntoView) $('done-card').scrollIntoView({ block: 'start', behavior: 'smooth' });
   }
 
@@ -1131,23 +1264,21 @@ textarea#handoff-text { margin-top: 10px; height: 78px; resize: none; font-famil
   function dropInfoFromRelease(repo, rel) {
     var tag = rel.tag_name;
     var fields = parseReleaseBody(rel.body || '');
-    var filename = typeof fields.filename === 'string' && fields.filename ? fields.filename : '';
+    var originalName = typeof fields.filename === 'string' && fields.filename ? fields.filename : '';
     var size = fields.size && /^[0-9]+$/.test(fields.size) ? Number(fields.size) : 0;
     var sha = typeof fields.sha256 === 'string' && SHA_RE.test(fields.sha256) ? fields.sha256 : '';
-    if (!filename || !size) {
-      var assets = Array.isArray(rel.assets) ? rel.assets : [];
+    var assets = Array.isArray(rel.assets) ? rel.assets : [];
+    if (!size) {
       for (var i = 0; i < assets.length; i++) {
         var a = assets[i];
-        if (a && a.name && a.name !== 'manifest.json') {
-          if (!filename) filename = a.name;
-          if (!size && Number(a.size) > 0) size = Number(a.size);
-          if (!sha && typeof a.digest === 'string' && a.digest.indexOf('sha256:') === 0) {
-            var d = a.digest.slice(7);
-            if (SHA_RE.test(d)) sha = d;
-          }
-          break;
-        }
+        if (a && a.name && a.name !== 'manifest.json' && Number(a.size) > 0) { size = Number(a.size); break; }
       }
+    }
+    var asset = pickAsset(assets, size || null, originalName);
+    var assetName = asset && typeof asset.name === 'string' ? asset.name : '';
+    if (!sha && asset && typeof asset.digest === 'string' && asset.digest.indexOf('sha256:') === 0) {
+      var d = asset.digest.slice(7);
+      if (SHA_RE.test(d)) sha = d;
     }
     var expires = null;
     if (fields.expiresAt) expires = parseDateSafe(fields.expiresAt);
@@ -1156,7 +1287,9 @@ textarea#handoff-text { margin-top: 10px; height: 78px; resize: none; font-famil
       if (pub) expires = new Date(pub.getTime() + 72 * 3600 * 1000);
     }
     return {
-      repo: repo, tag: tag, id: rel.id, filename: filename || tag,
+      repo: repo, tag: tag, id: rel.id,
+      filename: assetName || originalName || tag,
+      displayName: originalName || assetName || tag,
       size: size, sha256: sha, expires: expires
     };
   }
@@ -1167,13 +1300,14 @@ textarea#handoff-text { margin-top: 10px; height: 78px; resize: none; font-famil
 
     var name = document.createElement('div');
     name.className = 'drop-name';
-    name.textContent = info.filename;
+    name.textContent = info.displayName || info.filename;
     li.appendChild(name);
 
     var meta = document.createElement('div');
     meta.className = 'drop-meta';
     var remain = remainingText(info.expires, now);
-    meta.textContent = fmtBytesShort(info.size) + (remain ? ' · ' + remain : '');
+    meta.textContent = fmtBytesShort(info.size) + (remain ? ' · ' + remain : '') +
+      (info.displayName && info.filename && info.displayName !== info.filename ? ' · 자산 이름 ' + info.filename : '');
     li.appendChild(meta);
 
     var tagLine = document.createElement('div');
@@ -1308,6 +1442,7 @@ textarea#handoff-text { margin-top: 10px; height: 78px; resize: none; font-famil
       });
     });
     $('refresh-btn').addEventListener('click', function () { refreshDrops(false); });
+    window.addEventListener('resize', fitHandoffText);
   }
 
   loadSettings();
