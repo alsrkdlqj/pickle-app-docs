@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- pickle-drop v1.1.1 · 설정 저장 + 연결 확인 모두 localStorage 저장 후 재확인 -->
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -600,6 +601,26 @@ textarea#handoff-text { margin-top: 10px; height: auto; min-height: 92px; paddin
     }
   }
 
+  /* v1.1.1: 설정 저장 · 연결 확인 성공 시 모두 이 함수로 저장하고 곧바로 되읽어 재확인한다.
+     - 체크 ON + 토큰 있음: setItem → getItem → JSON.parse → repo/token 일치 확인. 실패·차단은 {saved:false, reason:'blocked'}
+     - 체크 OFF 또는 토큰 없음: removeItem(기본 OFF 개인정보 보장). {saved:false, reason:'unchecked'}
+     조용히 실패하는 일이 없도록 결과를 항상 반환한다. */
+  function persistSettings() {
+    if ($('remember-check').checked && state.token) {
+      try {
+        window.localStorage.setItem(STORE_KEY, JSON.stringify({ repo: state.repo, token: state.token }));
+        var raw = window.localStorage.getItem(STORE_KEY);
+        var parsed = raw ? JSON.parse(raw) : null;
+        if (parsed && parsed.repo === state.repo && parsed.token === state.token) {
+          return { saved: true, reason: '' };
+        }
+      } catch (err) { /* 저장 차단·용량 초과 등 → blocked */ }
+      return { saved: false, reason: 'blocked' };
+    }
+    try { window.localStorage.removeItem(STORE_KEY); } catch (err) { /* ignore */ }
+    return { saved: false, reason: 'unchecked' };
+  }
+
   function saveSettings() {
     var repo = readRepo();
     if (!repo) {
@@ -609,18 +630,15 @@ textarea#handoff-text { margin-top: 10px; height: auto; min-height: 92px; paddin
     state.repo = repo;
     state.token = $('token-input').value.trim();
     updateActionsLink();
-    try {
-      if ($('remember-check').checked && state.token) {
-        window.localStorage.setItem(STORE_KEY, JSON.stringify({ repo: state.repo, token: state.token }));
-        settingsMsg('저장했어요 · 이 기기의 브라우저 저장소(localStorage)에 토큰을 보관해요.', 'ok');
-      } else {
-        window.localStorage.removeItem(STORE_KEY);
-        settingsMsg('저장했어요 · 토큰은 이 화면에서만 쓰고 기기에는 남기지 않아요.', 'ok');
-      }
-    } catch (err) {
-      settingsMsg('저장소(localStorage)에 저장할 수 없어요. 이 화면에서만 설정을 쓸게요.', 'warn');
+    var persisted = persistSettings();
+    if (persisted.saved) {
+      settingsMsg('저장했어요 · 이 기기의 브라우저 저장소(localStorage)에 보관 중이에요 (재확인 완료).', 'ok');
+    } else if (persisted.reason === 'blocked') {
+      settingsMsg('저장소(localStorage)에 저장하지 못했어요. 비밀 모드나 인앱 창이 아닌 브라우저에서 열어 주세요.', 'warn');
+    } else {
+      settingsMsg('저장했어요 · 토큰은 이 화면에서만 쓰고 기기에는 남기지 않아요.', 'ok');
     }
-    toast('설정 저장 완료');
+    toast(persisted.reason === 'blocked' ? '저장소에 저장하지 못했어요' : '설정 저장 완료');
     updateUploadButton();
   }
 
@@ -674,8 +692,20 @@ textarea#handoff-text { margin-top: 10px; height: auto; min-height: 92px; paddin
       }
       state.connected = true;
       updateConnBadge();
-      settingsMsg('연결됨 · ' + (isPrivate ? '비공개 저장소' : '공개 저장소예요! 비공개로 바꾸는 걸 권장해요') +
-        ' · 기본 브랜치 ' + branch + ' · 쓰기 권한 있음', isPrivate ? 'ok' : 'warn');
+      var connText = '연결됨 · ' + (isPrivate ? '비공개 저장소' : '공개 저장소예요! 비공개로 바꾸는 걸 권장해요') +
+        ' · 기본 브랜치 ' + branch + ' · 쓰기 권한 있음';
+      var msgKind = isPrivate ? 'ok' : 'warn';
+      /* 연결이 확인된 토큰만 저장한다(실패 시 persistSettings 호출 안 함) */
+      var persisted = persistSettings();
+      if (persisted.saved) {
+        connText += ' · 이 기기에 저장 완료 (재확인)';
+      } else if (persisted.reason === 'blocked') {
+        connText += ' · 연결은 됐지만 브라우저 저장소(localStorage)에 저장하지 못했어요. 비밀 모드나 인앱 창이 아닌 브라우저에서 열어 주세요.';
+        msgKind = 'warn';
+      } else {
+        connText += ' · 이 화면에서만 사용 (저장하려면 체크)';
+      }
+      settingsMsg(connText, msgKind);
       $('settings-details').open = false;
       updateUploadButton();
     }).catch(function (err) {
@@ -1410,6 +1440,14 @@ textarea#handoff-text { margin-top: 10px; height: auto; min-height: 92px; paddin
       state.connected = false;
       updateConnBadge();
       updateUploadButton();
+    });
+    $('remember-check').addEventListener('change', function () {
+      /* 토글만으로는 저장·삭제하지 않는다. 무엇을 누르면 저장/해제되는지만 안내 */
+      if ($('remember-check').checked) {
+        settingsMsg('기기 저장 켬 · 아직 저장 전이에요. "설정 저장"이나 "연결 확인"을 누르면 이 기기에 보관해요.', 'info');
+      } else {
+        settingsMsg('기기 저장 끔 · "설정 저장"을 누르면 기기에 보관된 토큰도 함께 지워요.', 'info');
+      }
     });
     $('save-btn').addEventListener('click', saveSettings);
     $('connect-btn').addEventListener('click', connectCheck);
