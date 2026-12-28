@@ -1,0 +1,1322 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#eef2f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0e16" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="pickle-drop">
+<meta name="description" content="휴대폰에서 큰 파일을 GitHub 비공개 릴리스로 보내는 pickle-drop 업로드 페이지">
+<title>pickle-drop · 대용량 파일 보내기</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Cpath d='M32 14v26m-11-11 11 11 11-11M15 50h34' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #eef2f8;
+  --bg-grad: radial-gradient(1200px 520px at 50% -140px, #d9e6ff 0%, rgba(238, 242, 248, 0) 70%);
+  --card: #ffffff;
+  --card-2: #f5f8fd;
+  --text: #0f172a;
+  --muted: #5b667a;
+  --border: #dbe2ee;
+  --accent: #2563eb;
+  --accent-2: #1d4ed8;
+  --accent-soft: #e3edff;
+  --ok: #15803d;
+  --ok-soft: #dcfce7;
+  --warn: #92400e;
+  --warn-soft: #fef3c7;
+  --err: #b91c1c;
+  --err-soft: #fee2e2;
+  --shadow: 0 8px 24px rgba(15, 23, 42, .08);
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0a0e16;
+    --bg-grad: radial-gradient(1200px 520px at 50% -140px, #16233d 0%, rgba(10, 14, 22, 0) 70%);
+    --card: #121926;
+    --card-2: #0d1420;
+    --text: #e6ecf7;
+    --muted: #93a0b5;
+    --border: #243147;
+    --accent: #60a5fa;
+    --accent-2: #3b82f6;
+    --accent-soft: #172a48;
+    --ok: #4ade80;
+    --ok-soft: #12301f;
+    --warn: #fbbf24;
+    --warn-soft: #3a2c0c;
+    --err: #f87171;
+    --err-soft: #3b1414;
+    --shadow: 0 10px 28px rgba(0, 0, 0, .45);
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg-grad), var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-tap-highlight-color: transparent;
+}
+.wrap { max-width: 520px; margin: 0 auto; padding: 18px 14px 44px; }
+header.app { display: flex; align-items: center; gap: 12px; padding: 4px 4px 16px; }
+.logo {
+  width: 44px; height: 44px; border-radius: 14px; flex: none;
+  background: linear-gradient(135deg, var(--accent), #7c3aed);
+  display: flex; align-items: center; justify-content: center; color: #fff;
+  box-shadow: var(--shadow);
+}
+header.app h1 { margin: 0; font-size: 20px; letter-spacing: -0.01em; }
+header.app p { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 16px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+  min-width: 0;
+}
+.card h2 { margin: 0 0 12px; font-size: 16px; display: flex; align-items: center; gap: 8px; }
+.num {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: 22px; height: 22px; border-radius: 7px;
+  background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 700;
+}
+
+details.card { padding: 0; }
+details.card > summary {
+  list-style: none; cursor: pointer; padding: 15px 16px;
+  display: flex; align-items: center; gap: 8px;
+  font-size: 16px; font-weight: 700; user-select: none;
+}
+details.card > summary::-webkit-details-marker { display: none; }
+details.card > summary .chev { color: var(--muted); font-size: 12px; font-weight: 600; }
+details.card[open] > summary .chev::after { content: "접기"; }
+details.card:not([open]) > summary .chev::after { content: "열기"; }
+.details-body { border-top: 1px solid var(--border); padding: 14px 16px 16px; }
+
+.badge {
+  margin-left: auto; font-size: 12px; font-weight: 600; padding: 3px 9px;
+  border-radius: 999px; background: var(--card-2); color: var(--muted); border: 1px solid var(--border);
+  white-space: nowrap;
+}
+.badge.ok { background: var(--ok-soft); color: var(--ok); border-color: transparent; }
+
+label.field { display: block; margin-bottom: 12px; }
+label.field > span.lbl { display: block; font-size: 13px; color: var(--muted); margin-bottom: 5px; font-weight: 600; }
+input[type="text"], input[type="password"], select, textarea {
+  width: 100%; font: inherit; color: var(--text); background: var(--card-2);
+  border: 1px solid var(--border); border-radius: 12px; padding: 11px 12px;
+  outline: none; -webkit-appearance: none; appearance: none;
+}
+input[type="text"]:focus, input[type="password"]:focus, select:focus, textarea:focus {
+  border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft);
+}
+select.compact { width: auto; padding: 8px 12px; font-size: 13px; font-weight: 600; }
+
+.check-row { display: flex; align-items: flex-start; gap: 10px; margin: 10px 0 12px; font-size: 13px; color: var(--muted); }
+.check-row input { width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--accent); flex: none; }
+
+.btn {
+  font: inherit; font-weight: 700; border-radius: 12px;
+  border: 1px solid var(--border); background: var(--card-2); color: var(--text);
+  padding: 10px 14px; cursor: pointer; white-space: nowrap;
+  -webkit-appearance: none; appearance: none;
+}
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn.primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); border-color: transparent; color: #fff; }
+.btn.danger { color: var(--err); border-color: var(--err); background: transparent; }
+.btn.small { padding: 6px 11px; font-size: 13px; border-radius: 10px; }
+.btn.block { width: 100%; padding: 13px 14px; font-size: 16px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.msg { font-size: 13px; margin-top: 10px; overflow-wrap: anywhere; }
+.msg.ok { color: var(--ok); }
+.msg.err { color: var(--err); }
+.msg.warn { color: var(--warn); }
+.msg.info { color: var(--muted); }
+.box { border-radius: 12px; padding: 10px 12px; font-size: 13px; margin-top: 10px; overflow-wrap: anywhere; }
+.box.warn { background: var(--warn-soft); color: var(--warn); }
+.box.err { background: var(--err-soft); color: var(--err); }
+
+.file-row { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.file-row .btn { flex: none; display: inline-block; }
+.file-name { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; min-width: 0; }
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+.meta { margin: 12px 0 0; display: grid; gap: 4px; }
+.meta-row { display: flex; gap: 8px; font-size: 13px; align-items: baseline; }
+.meta-row .k { color: var(--muted); flex: none; width: 54px; font-weight: 600; }
+.meta-row .v { min-width: 0; overflow-wrap: anywhere; }
+.mono { font-family: var(--mono); font-size: 12px; word-break: break-all; }
+
+.opt { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+.opt .opt-label { font-size: 13px; color: var(--muted); font-weight: 600; }
+.seg { display: inline-flex; background: var(--card-2); border: 1px solid var(--border); border-radius: 12px; padding: 3px; gap: 2px; }
+.seg label { position: relative; display: inline-block; }
+.seg input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; width: 100%; height: 100%; }
+.seg span { display: inline-block; padding: 6px 10px; border-radius: 9px; font-size: 13px; font-weight: 600; color: var(--muted); }
+.seg input:checked + span { background: var(--accent); color: #fff; }
+
+.progress-box { margin-top: 14px; }
+.bar { height: 10px; border-radius: 999px; background: var(--card-2); border: 1px solid var(--border); overflow: hidden; }
+.bar > div { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), #7c3aed); transition: width .25s ease; }
+.progress-label { font-size: 13px; font-weight: 700; margin-top: 8px; }
+.stage-label { font-size: 12px; color: var(--muted); margin-top: 2px; overflow-wrap: anywhere; }
+.progress-actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; align-items: center; }
+.link { color: var(--accent); font-size: 13px; font-weight: 600; text-decoration: none; }
+
+#done-card { border-color: var(--ok); }
+.handoff {
+  margin: 12px 0 0; padding: 12px; border-radius: 12px;
+  background: var(--accent-soft); color: var(--text);
+  font-family: var(--mono); font-size: 13px; word-break: break-all; overflow-wrap: anywhere;
+  border: 1px dashed var(--accent);
+}
+textarea#handoff-text { margin-top: 10px; height: 78px; resize: none; font-family: var(--mono); font-size: 12px; word-break: break-all; }
+.done-meta { font-size: 12px; color: var(--muted); margin-top: 10px; overflow-wrap: anywhere; }
+
+#drops-card h2 .btn { margin-left: auto; }
+.drops { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 10px; }
+.drop-item { border: 1px solid var(--border); border-radius: 14px; padding: 12px; background: var(--card-2); min-width: 0; }
+.drop-name { font-weight: 700; overflow-wrap: anywhere; }
+.drop-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.drop-tag { color: var(--muted); margin-top: 2px; }
+.drop-actions { display: flex; gap: 8px; margin-top: 10px; }
+.drop-empty { color: var(--muted); font-size: 13px; padding: 6px 2px; }
+
+.toast {
+  position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 20px);
+  background: #111827; color: #fff; padding: 10px 16px; border-radius: 999px;
+  font-size: 13px; font-weight: 600; opacity: 0; pointer-events: none;
+  transition: opacity .2s, transform .2s; max-width: calc(100vw - 32px); z-index: 50;
+  text-align: center;
+}
+.toast.show { opacity: .95; transform: translate(-50%, 0); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="app">
+    <div class="logo" aria-hidden="true">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 20h16"/></svg>
+    </div>
+    <div>
+      <h1>pickle-drop</h1>
+      <p>휴대폰에서 큰 파일을 GitHub 비공개 릴리스로 보내요</p>
+    </div>
+  </header>
+
+  <details class="card" id="settings-details" open>
+    <summary>
+      <span class="num">1</span>
+      <span>연결 설정</span>
+      <span id="conn-badge" class="badge">연결 안 됨</span>
+      <span class="chev"></span>
+    </summary>
+    <div class="details-body">
+      <label class="field">
+        <span class="lbl">저장소 (owner/repo)</span>
+        <input type="text" id="repo-input" value="alsrkdlqj/pickle-drop" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false">
+      </label>
+      <label class="field">
+        <span class="lbl">Fine-grained PAT (pickle-drop 전용)</span>
+        <input type="password" id="token-input" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…">
+      </label>
+      <label class="check-row">
+        <input type="checkbox" id="remember-check">
+        <span>이 기기에만 저장 (localStorage) — 끄면 화면을 닫을 때 토큰이 사라져요</span>
+      </label>
+      <div class="row">
+        <button type="button" class="btn" id="save-btn">설정 저장</button>
+        <button type="button" class="btn primary" id="connect-btn">연결 확인</button>
+        <button type="button" class="btn danger" id="wipe-btn">저장된 토큰 삭제</button>
+      </div>
+      <div class="msg" id="settings-msg" role="status"></div>
+    </div>
+  </details>
+
+  <section class="card" id="upload-card">
+    <h2><span class="num">2</span>파일 보내기</h2>
+    <div class="file-row">
+      <input type="file" id="file-input" class="visually-hidden">
+      <label class="btn" for="file-input" id="file-label">파일 선택</label>
+      <span class="file-name" id="file-name">선택한 파일 없음</span>
+    </div>
+    <div class="meta">
+      <div class="meta-row"><span class="k">크기</span><span class="v" id="file-size">—</span></div>
+      <div class="meta-row"><span class="k">SHA-256</span><span class="v mono" id="file-sha">—</span></div>
+    </div>
+    <div class="opt">
+      <span class="opt-label">보관 기간 (TTL)</span>
+      <div class="seg" role="radiogroup" aria-label="보관 기간">
+        <label><input type="radio" name="ttl" value="24"><span>24시간</span></label>
+        <label><input type="radio" name="ttl" value="48"><span>48시간</span></label>
+        <label><input type="radio" name="ttl" value="72" checked><span>72시간</span></label>
+      </div>
+    </div>
+    <div class="opt">
+      <span class="opt-label">청크 크기</span>
+      <select id="chunk-select" class="compact" aria-label="청크 크기">
+        <option value="1048576">1 MiB</option>
+        <option value="2097152" selected>2 MiB</option>
+        <option value="4194304">4 MiB</option>
+      </select>
+    </div>
+    <div class="box warn" id="upload-warning" hidden></div>
+    <div class="box err" id="upload-error" hidden></div>
+    <div style="margin-top:14px">
+      <button type="button" class="btn primary block" id="upload-btn" disabled>업로드 시작</button>
+    </div>
+    <div class="progress-box" id="progress-box" hidden>
+      <div class="bar"><div id="progress-fill"></div></div>
+      <div class="progress-label" id="progress-label">0%</div>
+      <div class="stage-label" id="stage-label"></div>
+      <div class="progress-actions">
+        <button type="button" class="btn small danger" id="cancel-btn">취소</button>
+        <button type="button" class="btn small" id="wait-stop-btn" hidden>기다리기 중단</button>
+        <a class="link" id="actions-link" href="https://github.com/" target="_blank" rel="noopener">Actions에서 보기</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="done-card" hidden>
+    <h2><span class="num">3</span>전달 준비 완료</h2>
+    <p class="done-meta" style="margin-top:0">아래 한 줄을 비서에게 보내면 바로 받을 수 있어요. 토큰은 이 줄에 들어가지 않아요.</p>
+    <div class="handoff" id="handoff-line"></div>
+    <div class="row" style="margin-top:10px">
+      <button type="button" class="btn primary" id="copy-btn">한 줄 복사</button>
+      <button type="button" class="btn danger" id="delete-now-btn">지금 바로 삭제</button>
+    </div>
+    <textarea id="handoff-text" readonly rows="3" aria-label="전달용 한 줄 (길게 눌러 복사)"></textarea>
+    <div class="done-meta" id="done-meta"></div>
+    <div class="msg" id="done-msg" role="status"></div>
+  </section>
+
+  <section class="card" id="drops-card">
+    <h2><span class="num">4</span>내려둔 파일 <button type="button" class="btn small" id="refresh-btn">목록 새로고침</button></h2>
+    <div class="msg info" id="drops-msg" role="status"></div>
+    <ul class="drops" id="drops-list"></ul>
+  </section>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var API = 'https://api.github.com';
+  var WEB = 'https://github.com/';
+  var STORE_KEY = 'pickleDrop.settings.v1';
+  var REPO_RE = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/;
+  var DROP_RE = /^drop-[0-9]{8}-[0-9]{6}-[0-9a-f]{6}$/;
+  var SHA_RE = /^[0-9a-f]{64}$/;
+  var POLL_MS = 3000;
+  var POLL_MAX_MS = 120000;
+  var BIG_FILE_WARN = 100 * 1024 * 1024;
+  var TTL_HOURS = [24, 48, 72];
+
+  var state = {
+    repo: 'alsrkdlqj/pickle-drop',
+    token: '',
+    connected: false,
+    file: null,
+    sha256: '',
+    digesting: false,
+    digestSeq: 0,
+    upload: null
+  };
+  var currentDrop = null;
+  var toastTimer = null;
+
+  function $(id) { return document.getElementById(id); }
+  function setText(el, value) { if (el) el.textContent = value == null ? '' : String(value); }
+  function show(el, on) { if (el) el.hidden = !on; }
+
+  function UserError(message) { this.name = 'UserError'; this.message = message; }
+  UserError.prototype = Object.create(Error.prototype);
+
+  function abortError() {
+    var err = new Error('aborted');
+    err.name = 'AbortError';
+    return err;
+  }
+
+  function describeError(err) {
+    if (!err) return '알 수 없는 오류';
+    if (err.name === 'AbortError') return '취소됨';
+    if (err.message) return String(err.message);
+    return String(err);
+  }
+
+  function apiError(res) {
+    var msg = res && res.data && typeof res.data.message === 'string' ? res.data.message : '';
+    if (!res) return '응답이 없어요';
+    if (res.status === 401) return '토큰이 유효하지 않아요 (401). 만료·오타를 확인해 주세요.';
+    if (res.status === 403) return '권한이 없거나 요청 한도에 걸렸어요 (403)' + (msg ? ' · ' + msg : '');
+    if (res.status === 404) return '저장소나 항목을 찾을 수 없어요 (404). 저장소 이름과 토큰 권한을 확인해 주세요.';
+    if (res.status === 422) return '요청이 거부됐어요 (422)' + (msg ? ' · ' + msg : '');
+    if (res.status === 429 || res.status === 502 || res.status === 503) return 'GitHub가 잠시 바빠요 (' + res.status + '). 잠시 뒤 다시 시도해 주세요.';
+    return 'GitHub 오류 (' + res.status + ')' + (msg ? ' · ' + msg : '');
+  }
+
+  function toast(text) {
+    var el = $('toast');
+    el.textContent = text;
+    el.className = 'toast show';
+    if (toastTimer) window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function () { el.className = 'toast'; }, 2200);
+  }
+
+  /* ---------- formats ---------- */
+
+  function fmtBytesShort(bytes) {
+    if (!Number.isFinite(bytes) || bytes <= 0) return '0 B';
+    if (bytes < 1024) return bytes + ' B';
+    var units = ['KB', 'MB', 'GB'];
+    var value = bytes;
+    var unit = -1;
+    do { value = value / 1024; unit += 1; } while (value >= 1024 && unit < units.length - 1);
+    var digits = value >= 100 ? 0 : (value >= 10 ? 1 : 2);
+    return value.toFixed(digits) + ' ' + units[unit];
+  }
+
+  function fmtSize(bytes) {
+    if (!Number.isFinite(bytes) || bytes <= 0) return '0 B';
+    return fmtBytesShort(bytes) + ' (' + bytes.toLocaleString('ko-KR') + ' B)';
+  }
+
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+  function fmtDateTime(date) {
+    if (!date) return '';
+    return date.getFullYear() + '-' + pad2(date.getMonth() + 1) + '-' + pad2(date.getDate()) +
+      ' ' + pad2(date.getHours()) + ':' + pad2(date.getMinutes());
+  }
+
+  function remainingText(expiry, now) {
+    if (!expiry) return '';
+    var diff = expiry.getTime() - now.getTime();
+    if (diff <= 0) return '만료됨';
+    var mins = Math.floor(diff / 60000);
+    var hours = Math.floor(mins / 60);
+    var remMin = mins % 60;
+    if (hours >= 24) return Math.floor(hours / 24) + '일 ' + (hours % 24) + '시간 남음';
+    if (hours >= 1) return hours + '시간 ' + remMin + '분 남음';
+    return Math.max(1, remMin) + '분 남음';
+  }
+
+  function parseDateSafe(value) {
+    if (typeof value !== 'string' || !value) return null;
+    var d = new Date(value);
+    if (isNaN(d.getTime())) return null;
+    return d;
+  }
+
+  function sleep(ms, signal) {
+    return new Promise(function (resolve, reject) {
+      if (signal && signal.aborted) { reject(abortError()); return; }
+      var timer = window.setTimeout(function () {
+        if (signal) signal.removeEventListener('abort', onAbort);
+        resolve();
+      }, ms);
+      function onAbort() {
+        window.clearTimeout(timer);
+        reject(abortError());
+      }
+      if (signal) signal.addEventListener('abort', onAbort, { once: true });
+    });
+  }
+
+  /* ---------- encoding / hashing ---------- */
+
+  function bytesToBase64(bytes) {
+    var SLICE = 0x8000;
+    var parts = [];
+    for (var i = 0; i < bytes.length; i += SLICE) {
+      var end = Math.min(bytes.length, i + SLICE);
+      parts.push(String.fromCharCode.apply(null, bytes.subarray(i, end)));
+    }
+    return window.btoa(parts.join(''));
+  }
+
+  function bufToHex(bytes) {
+    var out = '';
+    for (var i = 0; i < bytes.length; i++) out += (bytes[i] < 16 ? '0' : '') + bytes[i].toString(16);
+    return out;
+  }
+
+  function sha256Hex(buffer) {
+    if (window.crypto && window.crypto.subtle && window.crypto.subtle.digest) {
+      try {
+        return window.crypto.subtle.digest('SHA-256', buffer).then(function (digest) {
+          return bufToHex(new Uint8Array(digest));
+        }, function () {
+          return sha256HexJS(new Uint8Array(buffer));
+        });
+      } catch (err) {
+        return Promise.resolve(sha256HexJS(new Uint8Array(buffer)));
+      }
+    }
+    return Promise.resolve(sha256HexJS(new Uint8Array(buffer)));
+  }
+
+  function sha256HexJS(bytes) {
+    var K = [
+      0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+      0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+      0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+      0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+      0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+      0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+      0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+      0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+    ];
+    var H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+    var len = bytes.length;
+    var totalLen = ((len + 9 + 63) >> 6) << 6;
+    var padded = new Uint8Array(totalLen);
+    padded.set(bytes);
+    padded[len] = 0x80;
+    var view = new DataView(padded.buffer);
+    view.setUint32(totalLen - 8, Math.floor(len / 0x20000000));
+    view.setUint32(totalLen - 4, (len << 3) >>> 0);
+    var W = new Uint32Array(64);
+    var i;
+    for (var off = 0; off < totalLen; off += 64) {
+      for (i = 0; i < 16; i++) W[i] = view.getUint32(off + i * 4);
+      for (i = 16; i < 64; i++) {
+        var w15 = W[i - 15];
+        var w2 = W[i - 2];
+        var s0 = ((w15 >>> 7) | (w15 << 25)) ^ ((w15 >>> 18) | (w15 << 14)) ^ (w15 >>> 3);
+        var s1 = ((w2 >>> 17) | (w2 << 15)) ^ ((w2 >>> 19) | (w2 << 13)) ^ (w2 >>> 10);
+        W[i] = (W[i - 16] + s0 + W[i - 7] + s1) | 0;
+      }
+      var a = H[0], b = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+      for (i = 0; i < 64; i++) {
+        var S1 = ((e >>> 6) | (e << 26)) ^ ((e >>> 11) | (e << 21)) ^ ((e >>> 25) | (e << 7));
+        var ch = (e & f) ^ (~e & g);
+        var t1 = (h + S1 + ch + K[i] + W[i]) | 0;
+        var S0 = ((a >>> 2) | (a << 30)) ^ ((a >>> 13) | (a << 19)) ^ ((a >>> 22) | (a << 10));
+        var maj = (a & b) ^ (a & c) ^ (b & c);
+        var t2 = (S0 + maj) | 0;
+        h = g; g = f; f = e; e = (d + t1) | 0;
+        d = c; c = b; b = a; a = (t1 + t2) | 0;
+      }
+      H[0] = (H[0] + a) | 0; H[1] = (H[1] + b) | 0; H[2] = (H[2] + c) | 0; H[3] = (H[3] + d) | 0;
+      H[4] = (H[4] + e) | 0; H[5] = (H[5] + f) | 0; H[6] = (H[6] + g) | 0; H[7] = (H[7] + h) | 0;
+    }
+    var out = '';
+    for (i = 0; i < 8; i++) out += ('00000000' + (H[i] >>> 0).toString(16)).slice(-8);
+    return out;
+  }
+
+  /* ---------- GitHub API ---------- */
+
+  function gh(method, path, body, signal) {
+    var headers = {
+      'Accept': 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28'
+    };
+    if (state.token) headers['Authorization'] = 'Bearer ' + state.token;
+    var options = { method: method, headers: headers, cache: 'no-store' };
+    if (body !== undefined) {
+      headers['Content-Type'] = 'application/json';
+      options.body = JSON.stringify(body);
+    }
+    if (signal) options.signal = signal;
+    return fetch(API + path, options).then(function (res) {
+      return res.text().then(function (text) {
+        var data = null;
+        if (text) {
+          try { data = JSON.parse(text); } catch (err) { data = null; }
+        }
+        return { ok: res.ok, status: res.status, data: data };
+      });
+    });
+  }
+
+  /* ---------- settings ---------- */
+
+  function updateConnBadge() {
+    var badge = $('conn-badge');
+    if (state.connected) {
+      badge.textContent = '연결됨';
+      badge.className = 'badge ok';
+    } else {
+      badge.textContent = '연결 안 됨';
+      badge.className = 'badge';
+    }
+  }
+
+  function updateActionsLink() {
+    var repo = readRepo() || state.repo;
+    if (REPO_RE.test(repo)) $('actions-link').href = WEB + repo + '/actions';
+  }
+
+  function settingsMsg(text, kind) {
+    var el = $('settings-msg');
+    el.textContent = text || '';
+    el.className = 'msg' + (kind ? ' ' + kind : '');
+  }
+
+  function readRepo() {
+    var repo = $('repo-input').value.trim();
+    if (!REPO_RE.test(repo)) return null;
+    return repo;
+  }
+
+  function loadSettings() {
+    try {
+      var raw = window.localStorage.getItem(STORE_KEY);
+      if (!raw) return;
+      var saved = JSON.parse(raw);
+      if (saved && typeof saved.repo === 'string' && REPO_RE.test(saved.repo)) {
+        state.repo = saved.repo;
+        $('repo-input').value = saved.repo;
+      }
+      if (saved && typeof saved.token === 'string' && saved.token) {
+        state.token = saved.token;
+        $('token-input').value = saved.token;
+        $('remember-check').checked = true;
+      }
+    } catch (err) {
+      try { window.localStorage.removeItem(STORE_KEY); } catch (e2) { /* ignore */ }
+    }
+  }
+
+  function saveSettings() {
+    var repo = readRepo();
+    if (!repo) {
+      settingsMsg('저장소를 owner/repo 형식으로 적어 주세요. 예: alsrkdlqj/pickle-drop', 'err');
+      return;
+    }
+    state.repo = repo;
+    state.token = $('token-input').value.trim();
+    updateActionsLink();
+    try {
+      if ($('remember-check').checked && state.token) {
+        window.localStorage.setItem(STORE_KEY, JSON.stringify({ repo: state.repo, token: state.token }));
+        settingsMsg('저장했어요 · 이 기기의 브라우저 저장소(localStorage)에 토큰을 보관해요.', 'ok');
+      } else {
+        window.localStorage.removeItem(STORE_KEY);
+        settingsMsg('저장했어요 · 토큰은 이 화면에서만 쓰고 기기에는 남기지 않아요.', 'ok');
+      }
+    } catch (err) {
+      settingsMsg('저장소(localStorage)에 저장할 수 없어요. 이 화면에서만 설정을 쓸게요.', 'warn');
+    }
+    toast('설정 저장 완료');
+    updateUploadButton();
+  }
+
+  function wipeToken() {
+    state.token = '';
+    state.connected = false;
+    $('token-input').value = '';
+    $('remember-check').checked = false;
+    try { window.localStorage.removeItem(STORE_KEY); } catch (err) { /* ignore */ }
+    updateConnBadge();
+    settingsMsg('토큰을 지웠어요. 기기 저장소와 화면 메모리에서 모두 삭제했어요.', 'ok');
+    updateUploadButton();
+    toast('토큰 삭제 완료');
+  }
+
+  function connectCheck() {
+    var repo = readRepo();
+    if (!repo) {
+      settingsMsg('저장소를 owner/repo 형식으로 적어 주세요. 예: alsrkdlqj/pickle-drop', 'err');
+      return;
+    }
+    var token = $('token-input').value.trim();
+    if (!token) {
+      settingsMsg('토큰을 먼저 입력해 주세요.', 'err');
+      return;
+    }
+    state.repo = repo;
+    state.token = token;
+    state.connected = false;
+    updateConnBadge();
+    updateActionsLink();
+    settingsMsg('확인 중…', 'info');
+    gh('GET', '/repos/' + repo).then(function (res) {
+      if (!res.ok) {
+        state.connected = false;
+        updateConnBadge();
+        settingsMsg(apiError(res), 'err');
+        updateUploadButton();
+        return;
+      }
+      var data = res.data || {};
+      var isPrivate = data.private === true;
+      var branch = typeof data.default_branch === 'string' && data.default_branch ? data.default_branch : 'main';
+      var canPush = !!(data.permissions && data.permissions.push);
+      if (!canPush) {
+        state.connected = false;
+        updateConnBadge();
+        settingsMsg('저장소는 보이지만 쓰기 권한이 없어요. 토큰의 Contents 권한을 Read and write로 바꿔 주세요.', 'warn');
+        updateUploadButton();
+        return;
+      }
+      state.connected = true;
+      updateConnBadge();
+      settingsMsg('연결됨 · ' + (isPrivate ? '비공개 저장소' : '공개 저장소예요! 비공개로 바꾸는 걸 권장해요') +
+        ' · 기본 브랜치 ' + branch + ' · 쓰기 권한 있음', isPrivate ? 'ok' : 'warn');
+      $('settings-details').open = false;
+      updateUploadButton();
+    }).catch(function (err) {
+      state.connected = false;
+      updateConnBadge();
+      settingsMsg('연결하지 못했어요: ' + describeError(err), 'err');
+      updateUploadButton();
+    });
+  }
+
+  /* ---------- file selection ---------- */
+
+  function renderFileMeta() {
+    var file = state.file;
+    setText($('file-name'), file ? file.name : '선택한 파일 없음');
+    setText($('file-size'), file ? fmtSize(file.size) : '—');
+    if (!file) { setText($('file-sha'), '—'); return; }
+    if (state.digesting) { setText($('file-sha'), '계산 중…'); return; }
+    setText($('file-sha'), state.sha256 || '—');
+  }
+
+  function showUploadError(text) {
+    var el = $('upload-error');
+    el.textContent = text || '';
+    el.hidden = !text;
+  }
+
+  function showUploadWarning(text) {
+    var el = $('upload-warning');
+    el.textContent = text || '';
+    el.hidden = !text;
+  }
+
+  function resetUploadUi() {
+    showProgress(false);
+    $('progress-fill').style.width = '0%';
+    setText($('progress-label'), '0%');
+    setText($('stage-label'), '');
+    show($('wait-stop-btn'), false);
+    $('cancel-btn').disabled = false;
+  }
+
+  function onFileChange() {
+    var input = $('file-input');
+    var file = input.files && input.files[0] ? input.files[0] : null;
+    resetUploadUi();
+    showUploadWarning('');
+    showUploadError('');
+    state.file = null;
+    state.sha256 = '';
+    state.digesting = false;
+    state.digestSeq += 1;
+    var seq = state.digestSeq;
+    if (!file) { renderFileMeta(); updateUploadButton(); return; }
+    state.file = file;
+    if (file.size === 0) {
+      showUploadError('빈 파일(0 B)은 보낼 수 없어요.');
+      renderFileMeta();
+      updateUploadButton();
+      return;
+    }
+    if (file.size > BIG_FILE_WARN) {
+      showUploadWarning('100 MB가 넘어요. 휴대폰 브라우저 메모리 한계로 실패할 수 있어요. 100 MB 이하를 권장해요.');
+    }
+    state.digesting = true;
+    renderFileMeta();
+    updateUploadButton();
+    file.arrayBuffer().then(function (buffer) {
+      return sha256Hex(buffer).then(function (hex) {
+        if (seq !== state.digestSeq) return;
+        state.digesting = false;
+        state.sha256 = hex;
+        renderFileMeta();
+        updateUploadButton();
+      });
+    }).catch(function (err) {
+      if (seq !== state.digestSeq) return;
+      state.digesting = false;
+      state.sha256 = '';
+      renderFileMeta();
+      showUploadError('SHA-256 계산 실패: ' + describeError(err));
+      updateUploadButton();
+    });
+  }
+
+  function updateUploadButton() {
+    var ready = !!(state.file && state.file.size > 0 && state.sha256 && !state.digesting && state.connected && !state.upload);
+    $('upload-btn').disabled = !ready;
+  }
+
+  /* ---------- upload flow ---------- */
+
+  function makeTag(date) {
+    var rnd = new Uint8Array(3);
+    if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(rnd);
+    else for (var i = 0; i < 3; i++) rnd[i] = Math.floor(Math.random() * 256);
+    var hex = '';
+    for (var j = 0; j < rnd.length; j++) hex += (rnd[j] < 16 ? '0' : '') + rnd[j].toString(16);
+    return 'drop-' + date.getUTCFullYear() + pad2(date.getUTCMonth() + 1) + pad2(date.getUTCDate()) +
+      '-' + pad2(date.getUTCHours()) + pad2(date.getUTCMinutes()) + pad2(date.getUTCSeconds()) + '-' + hex;
+  }
+
+  function pad4(n) {
+    var s = String(n);
+    while (s.length < 4) s = '0' + s;
+    return s;
+  }
+
+  function getTtlValue() {
+    var radios = document.querySelectorAll('input[name="ttl"]');
+    for (var i = 0; i < radios.length; i++) {
+      if (radios[i].checked) return Number(radios[i].value);
+    }
+    return 72;
+  }
+
+  function setProgress(percent, label) {
+    var pct = Math.max(0, Math.min(100, Number(percent) || 0));
+    $('progress-fill').style.width = pct + '%';
+    if (label !== undefined) setText($('progress-label'), label);
+  }
+
+  function setStage(text) { setText($('stage-label'), text); }
+
+  function showProgress(on) { show($('progress-box'), on); }
+
+  function showWaitStop(on) { show($('wait-stop-btn'), on); }
+
+  function handoffLine(repo, tag, filename, size, sha256) {
+    return 'repo=' + repo + ' tag=' + tag + ' file=' + filename + ' size=' + size + ' sha256=' + sha256;
+  }
+
+  function startUpload() {
+    if (state.upload) return;
+    if (!state.file || !state.file.size) { showUploadError('파일을 먼저 골라 주세요.'); return; }
+    if (!state.sha256) { showUploadError('SHA-256을 계산하는 중이에요. 잠시만요.'); return; }
+    if (!state.connected || !state.token) { showUploadError('먼저 1번 연결 설정에서 [연결 확인]을 해 주세요.'); return; }
+
+    var repo = state.repo;
+    var file = state.file;
+    var fileSha = state.sha256;
+    var chunkSize = Number($('chunk-select').value);
+    var ttlHours = getTtlValue();
+    if (!(chunkSize > 0) || TTL_HOURS.indexOf(ttlHours) === -1) { showUploadError('설정 값이 올바르지 않아요.'); return; }
+
+    var now = new Date();
+    var tag = makeTag(now);
+    var expires = new Date(now.getTime() + ttlHours * 3600 * 1000);
+    var controller = new AbortController();
+    var signal = controller.signal;
+    var up = {
+      tag: tag, controller: controller, branchCreated: false,
+      releaseId: null, stopWait: false, cancelled: false, done: false
+    };
+    state.upload = up;
+
+    var chunkCount = Math.ceil(file.size / chunkSize);
+    var defaultBranch = 'main';
+
+    hideDone();
+    showUploadError('');
+    showUploadWarning('');
+    showProgress(true);
+    setProgress(0, '청크 0/' + chunkCount + ' · 0%');
+    setStage('준비 중…');
+    showWaitStop(false);
+    $('cancel-btn').disabled = false;
+    updateUploadButton();
+
+    var flow = Promise.resolve();
+
+    flow = flow.then(function () {
+      setStage('저장소 확인 중…');
+      return gh('GET', '/repos/' + repo, undefined, signal).then(function (res) {
+        if (!res.ok) throw new UserError(apiError(res));
+        var data = res.data || {};
+        if (!(data.permissions && data.permissions.push)) {
+          throw new UserError('저장소에 쓰기 권한이 없어요. PAT의 Contents 권한을 확인해 주세요.');
+        }
+        if (typeof data.default_branch === 'string' && data.default_branch) defaultBranch = data.default_branch;
+        return gh('GET', '/repos/' + repo + '/git/ref/heads/' + encodeURIComponent(defaultBranch), undefined, signal);
+      }).then(function (res) {
+        if (res.status === 404) throw new UserError('기본 브랜치(' + defaultBranch + ')가 없어요. SETUP.md의 워크플로 파일을 먼저 GitHub에 올려 주세요.');
+        if (!res.ok) throw new UserError(apiError(res));
+        return gh('GET', '/repos/' + repo + '/contents/.github/workflows', undefined, signal);
+      }).then(function (res) {
+        if (res.status === 404) throw new UserError('워크플로 파일이 아직 없어요. SETUP.md 2단계로 .github/workflows/merge-drop.yml 을 먼저 올려 주세요.');
+        if (res.ok && Array.isArray(res.data)) {
+          var names = res.data.map(function (item) { return item && item.name; });
+          if (names.indexOf('merge-drop.yml') === -1) throw new UserError('.github/workflows/merge-drop.yml 이 없어요. SETUP.md 2단계를 확인해 주세요.');
+          if (names.indexOf('cleanup-ttl.yml') === -1) showUploadWarning('cleanup-ttl.yml 이 없어서 자동 만료 정리가 돌지 않아요. SETUP.md를 확인해 주세요.');
+        }
+      });
+    });
+
+    flow = flow.then(function () {
+      var entries = [];
+      var sequence = Promise.resolve();
+      for (var i = 0; i < chunkCount; i++) {
+        (function (index) {
+          sequence = sequence.then(function () {
+            if (signal.aborted) throw abortError();
+            setStage('청크 ' + (index + 1) + '/' + chunkCount + ' 올리는 중');
+            var start = index * chunkSize;
+            var end = Math.min(file.size, start + chunkSize);
+            return file.slice(start, end).arrayBuffer().then(function (buffer) {
+              var bytes = new Uint8Array(buffer);
+              var b64 = bytesToBase64(bytes);
+              return gh('POST', '/repos/' + repo + '/git/blobs', { content: b64, encoding: 'base64' }, signal).then(function (res) {
+                if (!res.ok) throw new UserError('청크 ' + (index + 1) + ' 업로드 실패: ' + apiError(res));
+                entries.push({ path: 'parts/' + pad4(index) + '.part', mode: '100644', type: 'blob', sha: res.data.sha });
+                var pct = Math.floor(Math.min(file.size, end) / file.size * 100);
+                setProgress(pct, '청크 ' + (index + 1) + '/' + chunkCount + ' · ' + pct + '%');
+              });
+            });
+          });
+        })(i);
+      }
+      return sequence.then(function () { return entries; });
+    }).then(function (entries) {
+      if (signal.aborted) throw abortError();
+      setStage('manifest.json 올리는 중…');
+      var manifest = {
+        schema: 1,
+        tag: tag,
+        filename: file.name,
+        size: file.size,
+        sha256: fileSha,
+        mime: file.type || 'application/octet-stream',
+        chunkSize: chunkSize,
+        chunkCount: chunkCount,
+        createdAt: now.toISOString(),
+        ttlHours: ttlHours,
+        expiresAt: expires.toISOString()
+      };
+      var encoded = bytesToBase64(new TextEncoder().encode(JSON.stringify(manifest, null, 2)));
+      return gh('POST', '/repos/' + repo + '/git/blobs', { content: encoded, encoding: 'base64' }, signal).then(function (res) {
+        if (!res.ok) throw new UserError('manifest 업로드 실패: ' + apiError(res));
+        var tree = [{ path: 'manifest.json', mode: '100644', type: 'blob', sha: res.data.sha }].concat(entries);
+        return gh('POST', '/repos/' + repo + '/git/trees', { tree: tree }, signal);
+      }).then(function (res) {
+        if (!res.ok) throw new UserError('트리 생성 실패: ' + apiError(res));
+        return gh('POST', '/repos/' + repo + '/git/commits', {
+          message: 'pickle-drop: ' + tag + ' (' + file.name + ')',
+          tree: res.data.sha,
+          parents: []
+        }, signal);
+      }).then(function (res) {
+        if (!res.ok) throw new UserError('커밋 생성 실패: ' + apiError(res));
+        return gh('POST', '/repos/' + repo + '/git/refs', {
+          ref: 'refs/heads/drop-tmp/' + tag,
+          sha: res.data.sha
+        }, signal);
+      }).then(function (res) {
+        if (res.status === 422) throw new UserError('같은 태그의 임시 브랜치가 이미 있어요. 다시 시도해 주세요.');
+        if (!res.ok) throw new UserError('임시 브랜치 생성 실패: ' + apiError(res));
+        up.branchCreated = true;
+        setStage('GitHub Actions 실행 요청 중…');
+        return gh('POST', '/repos/' + repo + '/actions/workflows/merge-drop.yml/dispatches', {
+          ref: defaultBranch,
+          inputs: { tag: tag }
+        }, signal);
+      }).then(function (res) {
+        if (res.status !== 204 && !res.ok) throw new UserError('워크플로 실행 요청 실패: ' + apiError(res));
+      });
+    });
+
+    flow = flow.then(function () {
+      setStage('GitHub Actions가 합치는 중이에요. 보통 20~60초 걸려요.');
+      setProgress(100, '병합 대기 중 · 0초');
+      showWaitStop(true);
+      var started = Date.now();
+      var deadline = started + POLL_MAX_MS;
+
+      function pollOnce() {
+        if (signal.aborted) throw abortError();
+        if (up.stopWait) return Promise.resolve(null);
+        return gh('GET', '/repos/' + repo + '/releases/tags/' + tag, undefined, signal).then(function (res) {
+          if (res.ok && res.data) {
+            var assets = Array.isArray(res.data.assets) ? res.data.assets : [];
+            for (var k = 0; k < assets.length; k++) {
+              var asset = assets[k];
+              if (asset && asset.name === file.name && Number(asset.size) === file.size) return res.data;
+            }
+          }
+          var elapsed = Math.round((Date.now() - started) / 1000);
+          if (up.stopWait) return null;
+          if (Date.now() >= deadline) return null;
+          setProgress(100, '병합 대기 중 · ' + elapsed + '초');
+          return sleep(POLL_MS, signal).then(pollOnce);
+        });
+      }
+
+      return sleep(POLL_MS, signal).then(pollOnce);
+    });
+
+    flow.then(function (release) {
+      if (up.cancelled) return;
+      showWaitStop(false);
+      showProgress(false);
+      if (release) {
+        up.releaseId = release.id;
+        up.done = true;
+        state.upload = null;
+        showDone(repo, tag, file, fileSha, release);
+        toast('전달 준비 완료!');
+      } else {
+        state.upload = null;
+        showDone(repo, tag, file, fileSha, null);
+        setText($('done-msg'), '아직 Release가 안 보여요. Actions에서 진행 상황을 확인한 뒤 [목록 새로고침]을 눌러 보세요.');
+        toast('대기를 멈췄어요. 태그는 그대로 남아 있어요.');
+      }
+      updateUploadButton();
+    }).catch(function (err) {
+      var aborted = up.cancelled || (err && err.name === 'AbortError');
+      var cleanup = Promise.resolve();
+      var hadBranch = up.branchCreated;
+      if (aborted && up.branchCreated && !up.done) {
+        cleanup = gh('DELETE', '/repos/' + repo + '/git/refs/heads/drop-tmp/' + tag).then(function () {
+          up.branchCreated = false;
+        }).catch(function () { /* best effort */ });
+      }
+      cleanup.then(function () {
+        state.upload = null;
+        showWaitStop(false);
+        showProgress(false);
+        updateUploadButton();
+        if (aborted) {
+          showUploadWarning('취소했어요.' + (hadBranch ? ' 임시 브랜치를 정리했어요. (Actions가 이미 합쳤다면 [목록 새로고침]에서 삭제하세요.)' : ''));
+        } else {
+          showUploadError(err instanceof UserError ? err.message : ('업로드 실패: ' + describeError(err)));
+        }
+      });
+    });
+  }
+
+  function cancelUpload() {
+    var up = state.upload;
+    if (!up) return;
+    up.cancelled = true;
+    $('cancel-btn').disabled = true;
+    up.controller.abort();
+    setStage('취소하는 중…');
+  }
+
+  function stopWaiting() {
+    var up = state.upload;
+    if (!up) return;
+    up.stopWait = true;
+    showWaitStop(false);
+    setStage('대기를 멈추는 중…');
+  }
+
+  /* ---------- done card ---------- */
+
+  function parseReleaseBody(body) {
+    var out = {};
+    if (typeof body !== 'string') return out;
+    var lines = body.split(/\r?\n/);
+    for (var i = 0; i < lines.length; i++) {
+      var m = /^\s*([A-Za-z][A-Za-z0-9]*)\s*:\s*(.*?)\s*$/.exec(lines[i]);
+      if (m) out[m[1]] = m[2];
+    }
+    return out;
+  }
+
+  function expiryFromRelease(release) {
+    if (!release) return null;
+    var fields = parseReleaseBody(release.body || '');
+    if (fields.expiresAt) {
+      var d = parseDateSafe(fields.expiresAt);
+      if (d) return d;
+    }
+    var pub = parseDateSafe(release.published_at);
+    if (pub) return new Date(pub.getTime() + 72 * 3600 * 1000);
+    return null;
+  }
+
+  function hideDone() {
+    show($('done-card'), false);
+    setText($('done-msg'), '');
+    currentDrop = null;
+  }
+
+  function showDone(repo, tag, file, sha, release) {
+    var line = handoffLine(repo, tag, file.name, file.size, sha);
+    currentDrop = {
+      repo: repo, tag: tag, filename: file.name, size: file.size,
+      sha256: sha, releaseId: release ? release.id : null
+    };
+    setText($('handoff-line'), line);
+    $('handoff-text').value = line;
+    var expiry = expiryFromRelease(release);
+    setText($('done-meta'), '파일 ' + fmtSize(file.size) + ' · 태그 ' + tag +
+      (expiry ? ' · 만료 ' + fmtDateTime(expiry) + ' (' + remainingText(expiry, new Date()) + ')' : ''));
+    setText($('done-msg'), '');
+    show($('delete-now-btn'), true);
+    $('delete-now-btn').disabled = false;
+    show($('done-card'), true);
+    if ($('done-card').scrollIntoView) $('done-card').scrollIntoView({ block: 'start', behavior: 'smooth' });
+  }
+
+  function copyText(text) {
+    return new Promise(function (resolve) {
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        ta.style.top = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+        document.body.removeChild(ta);
+        resolve(ok);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { resolve(true); }, fallback);
+      } else {
+        fallback();
+      }
+    });
+  }
+
+  function deleteDrop(repo, tag, releaseId) {
+    var idPromise;
+    if (releaseId) {
+      idPromise = Promise.resolve(releaseId);
+    } else {
+      idPromise = gh('GET', '/repos/' + repo + '/releases/tags/' + tag).then(function (res) {
+        if (res.ok && res.data && res.data.id) return res.data.id;
+        if (res.status === 404) return null;
+        throw new UserError(apiError(res));
+      });
+    }
+    return idPromise.then(function (id) {
+      if (!id) return null;
+      return gh('DELETE', '/repos/' + repo + '/releases/' + id).then(function (res) {
+        if (!res.ok && res.status !== 404) throw new UserError(apiError(res));
+      });
+    }).then(function () {
+      return gh('DELETE', '/repos/' + repo + '/git/refs/tags/' + tag).then(function (res) {
+        if (!res.ok && res.status !== 404 && res.status !== 422) throw new UserError(apiError(res));
+      });
+    });
+  }
+
+  /* ---------- active drops list ---------- */
+
+  function dropInfoFromRelease(repo, rel) {
+    var tag = rel.tag_name;
+    var fields = parseReleaseBody(rel.body || '');
+    var filename = typeof fields.filename === 'string' && fields.filename ? fields.filename : '';
+    var size = fields.size && /^[0-9]+$/.test(fields.size) ? Number(fields.size) : 0;
+    var sha = typeof fields.sha256 === 'string' && SHA_RE.test(fields.sha256) ? fields.sha256 : '';
+    if (!filename || !size) {
+      var assets = Array.isArray(rel.assets) ? rel.assets : [];
+      for (var i = 0; i < assets.length; i++) {
+        var a = assets[i];
+        if (a && a.name && a.name !== 'manifest.json') {
+          if (!filename) filename = a.name;
+          if (!size && Number(a.size) > 0) size = Number(a.size);
+          if (!sha && typeof a.digest === 'string' && a.digest.indexOf('sha256:') === 0) {
+            var d = a.digest.slice(7);
+            if (SHA_RE.test(d)) sha = d;
+          }
+          break;
+        }
+      }
+    }
+    var expires = null;
+    if (fields.expiresAt) expires = parseDateSafe(fields.expiresAt);
+    if (!expires) {
+      var pub = parseDateSafe(rel.published_at);
+      if (pub) expires = new Date(pub.getTime() + 72 * 3600 * 1000);
+    }
+    return {
+      repo: repo, tag: tag, id: rel.id, filename: filename || tag,
+      size: size, sha256: sha, expires: expires
+    };
+  }
+
+  function buildDropItem(info, now) {
+    var li = document.createElement('li');
+    li.className = 'drop-item';
+
+    var name = document.createElement('div');
+    name.className = 'drop-name';
+    name.textContent = info.filename;
+    li.appendChild(name);
+
+    var meta = document.createElement('div');
+    meta.className = 'drop-meta';
+    var remain = remainingText(info.expires, now);
+    meta.textContent = fmtBytesShort(info.size) + (remain ? ' · ' + remain : '');
+    li.appendChild(meta);
+
+    var tagLine = document.createElement('div');
+    tagLine.className = 'drop-tag mono';
+    tagLine.textContent = info.tag;
+    li.appendChild(tagLine);
+
+    var actions = document.createElement('div');
+    actions.className = 'drop-actions';
+
+    var copyBtn = document.createElement('button');
+    copyBtn.type = 'button';
+    copyBtn.className = 'btn small';
+    copyBtn.textContent = '복사';
+    copyBtn.addEventListener('click', function () {
+      var line = handoffLine(info.repo, info.tag, info.filename, info.size, info.sha256);
+      copyText(line).then(function (ok) {
+        toast(ok ? '복사했어요' : '복사가 안 돼요');
+      });
+    });
+    actions.appendChild(copyBtn);
+
+    var delBtn = document.createElement('button');
+    delBtn.type = 'button';
+    delBtn.className = 'btn small danger';
+    delBtn.textContent = '삭제';
+    delBtn.addEventListener('click', function () {
+      delBtn.disabled = true;
+      delBtn.textContent = '삭제 중…';
+      deleteDrop(info.repo, info.tag, info.id).then(function () {
+        toast('삭제했어요');
+        refreshDrops(true);
+      }).catch(function (err) {
+        delBtn.disabled = false;
+        delBtn.textContent = '삭제';
+        setText($('drops-msg'), '삭제 실패: ' + (err instanceof UserError ? err.message : describeError(err)));
+      });
+    });
+    actions.appendChild(delBtn);
+    li.appendChild(actions);
+    return li;
+  }
+
+  function renderDrops(drops) {
+    var list = $('drops-list');
+    while (list.firstChild) list.removeChild(list.firstChild);
+    if (!drops.length) {
+      var empty = document.createElement('li');
+      empty.className = 'drop-empty';
+      empty.textContent = '아직 내려둔 파일이 없어요.';
+      list.appendChild(empty);
+      return;
+    }
+    var now = new Date();
+    for (var i = 0; i < drops.length; i++) list.appendChild(buildDropItem(drops[i], now));
+  }
+
+  function refreshDrops(silent) {
+    var repo = readRepo() || state.repo;
+    var token = $('token-input').value.trim() || state.token;
+    if (!token) {
+      setText($('drops-msg'), '토큰을 입력하면 내려둔 파일 목록을 볼 수 있어요.');
+      return Promise.resolve();
+    }
+    if (token !== state.token) state.token = token;
+    if (!silent) setText($('drops-msg'), '불러오는 중…');
+    $('refresh-btn').disabled = true;
+    return gh('GET', '/repos/' + repo + '/releases?per_page=20').then(function (res) {
+      $('refresh-btn').disabled = false;
+      if (!res.ok) {
+        setText($('drops-msg'), apiError(res));
+        return;
+      }
+      var list = Array.isArray(res.data) ? res.data : [];
+      var drops = [];
+      for (var i = 0; i < list.length; i++) {
+        var rel = list[i];
+        if (rel && typeof rel.tag_name === 'string' && DROP_RE.test(rel.tag_name)) {
+          drops.push(dropInfoFromRelease(repo, rel));
+        }
+      }
+      renderDrops(drops);
+      setText($('drops-msg'), drops.length ? (drops.length + '개 · 만료된 파일은 GitHub Actions가 매시간 정리해요.') : '');
+    }).catch(function (err) {
+      $('refresh-btn').disabled = false;
+      setText($('drops-msg'), '목록을 못 불러왔어요: ' + describeError(err));
+    });
+  }
+
+  /* ---------- events / boot ---------- */
+
+  function bindEvents() {
+    $('repo-input').addEventListener('input', function () {
+      state.connected = false;
+      updateConnBadge();
+      updateActionsLink();
+      updateUploadButton();
+    });
+    $('token-input').addEventListener('input', function () {
+      state.connected = false;
+      updateConnBadge();
+      updateUploadButton();
+    });
+    $('save-btn').addEventListener('click', saveSettings);
+    $('connect-btn').addEventListener('click', connectCheck);
+    $('wipe-btn').addEventListener('click', wipeToken);
+    $('file-input').addEventListener('change', onFileChange);
+    $('upload-btn').addEventListener('click', startUpload);
+    $('cancel-btn').addEventListener('click', cancelUpload);
+    $('wait-stop-btn').addEventListener('click', stopWaiting);
+    $('copy-btn').addEventListener('click', function () {
+      var line = $('handoff-line').textContent || '';
+      copyText(line).then(function (ok) {
+        toast(ok ? '한 줄을 복사했어요' : '복사가 안 돼요. 아래 상자에서 길게 눌러 복사해 주세요.');
+      });
+    });
+    $('delete-now-btn').addEventListener('click', function () {
+      if (!currentDrop) return;
+      var target = currentDrop;
+      var btn = $('delete-now-btn');
+      btn.disabled = true;
+      setText($('done-msg'), '삭제 중…');
+      deleteDrop(target.repo, target.tag, target.releaseId).then(function () {
+        btn.disabled = false;
+        setText($('done-msg'), '삭제했어요. Release와 태그를 모두 지웠어요.');
+        show(btn, false);
+        toast('삭제 완료');
+        refreshDrops(true);
+      }).catch(function (err) {
+        btn.disabled = false;
+        setText($('done-msg'), '삭제 실패: ' + (err instanceof UserError ? err.message : describeError(err)));
+      });
+    });
+    $('refresh-btn').addEventListener('click', function () { refreshDrops(false); });
+  }
+
+  loadSettings();
+  updateConnBadge();
+  updateActionsLink();
+  renderFileMeta();
+  updateUploadButton();
+  bindEvents();
+})();
+</script>
+</body>
+</html>
