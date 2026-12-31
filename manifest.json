@@ -7,7 +7,7 @@
   "template": "SPEC.template.md",
   "snippet": "snippet.html",
   "meta_doc_key": "pickle_meta_doc",
-  "updated_at": "2026-12-27",
+  "updated_at": "2026-12-31",
   "apps": [
     {
       "slug": "onewon",
@@ -57,6 +57,22 @@
       "status": "published",
       "status_note": "v1.0 2026-12-27 16:19:01 KST 스토어 정식 출시(published, 클린 앱 dd4ba4d4-de4a-4e7b-b69e-dfab27d9732c · 80,232 B · 수신 원본 e166ef41에 2행 주석 1줄 추가)",
       "updated_at": "2026-12-27"
+    },
+    {
+      "slug": "pii-pseudonymizer",
+      "title": "성명·주소 가명 변환기",
+      "subtitle": "외부 AI에 넘기기 전, 엑셀 실명·주소를 가명으로",
+      "version": "1.2-store",
+      "path": "s/pii-pseudonymizer.md",
+      "url": "https://alsrkdlqj.github.io/pickle-app-docs/s/pii-pseudonymizer.md",
+      "sha256": "3b84c1d71bc039c626ea174f212178bc9e2ff68105c64dd6d7d0a3fcdab2c01d",
+      "app_sha256": "95f9688a3b6e92a006b304050fd6267f803ea5ddfadd9a373b64652083326735",
+      "summary_1line": "엑셀·CSV·텍스트의 실명·주소·생년월일·전화번호를 100% 오프라인에서 가명으로 바꾸고, 대응표 JSON으로 원본 그대로 되돌리는 단일 HTML 도구.",
+      "storage_key_count": 0,
+      "prompt_count": 0,
+      "status": "draft",
+      "status_note": "v1.2-store 2026-12-31 개인 미니앱 등록 · 스토어 초안 미개설(from_received_file:true 로 store-draft start 거부 code: received) · 스토어 미제출",
+      "updated_at": "2026-12-31"
     }
   ]
 }
