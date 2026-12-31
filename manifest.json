@@ -62,16 +62,16 @@
       "slug": "pii-pseudonymizer",
       "title": "성명·주소 가명 변환기",
       "subtitle": "외부 AI에 넘기기 전, 엑셀 실명·주소를 가명으로",
-      "version": "1.2-store",
+      "version": "1.2-clean",
       "path": "s/pii-pseudonymizer.md",
       "url": "https://alsrkdlqj.github.io/pickle-app-docs/s/pii-pseudonymizer.md",
-      "sha256": "3b84c1d71bc039c626ea174f212178bc9e2ff68105c64dd6d7d0a3fcdab2c01d",
-      "app_sha256": "95f9688a3b6e92a006b304050fd6267f803ea5ddfadd9a373b64652083326735",
+      "sha256": "159119cd179efeb83fb6503133fa34df193720a576c63f1c823cd0ec4602a59c",
+      "app_sha256": "6716c2e2b06aa38654108c39bedbf767a972b7acd0b291b9c38a38c4ff249a0b",
       "summary_1line": "엑셀·CSV·텍스트의 실명·주소·생년월일·전화번호를 100% 오프라인에서 가명으로 바꾸고, 대응표 JSON으로 원본 그대로 되돌리는 단일 HTML 도구.",
       "storage_key_count": 0,
       "prompt_count": 0,
       "status": "draft",
-      "status_note": "v1.2-store 2026-12-31 개인 미니앱 등록 · 스토어 초안 미개설(from_received_file:true 로 store-draft start 거부 code: received) · 스토어 미제출",
+      "status_note": "v1.2-clean 2026-12-31 이거가 처음부터 클린 작성 · 새 개인 미니앱 2cf51d11-35c3-49e2-be38-8d13c790c8bf (from_received_file 없음) 등록 · 스토어 출시 초안 작성·저장 완료(미제출 — 사용자 Review & submit 대기) · v1.2-store(496f6f98 · from_received_file:true)는 초안 거부로 삭제하지 않고 유지",
       "updated_at": "2026-12-31"
     }
   ]

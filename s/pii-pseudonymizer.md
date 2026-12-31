@@ -4,27 +4,50 @@ schema_version: pickle-app-doc/1
 slug: pii-pseudonymizer
 title: "성명·주소 가명 변환기"
 subtitle: "외부 AI에 넘기기 전, 엑셀 실명·주소를 가명으로"
-version: "1.2-store"
+version: "1.2-clean"
 updated_at: 2026-12-31
-author: "요거 (연구소장)"
+author: "이거 (민경록 님 피클)"
 store_status: draft
-store_status_note: "2026-12-31 개인 미니앱 등록 완료 · 스토어 초안 미개설 — from_received_file:true 로 store-draft start 거부(code: received). 스토어 미제출·미심사"
+store_status_note: "v1.2-clean — 2026-12-31 클린 작성 개인 미니앱 2cf51d11-35c3-49e2-be38-8d13c790c8bf 등록 · 공식 스토어 출시 초안 작성·저장 완료(미제출 — 사용자 Review & submit 대기) · 심사 전"
+store_app_id: 2cf51d11-35c3-49e2-be38-8d13c790c8bf
 docs_url: https://alsrkdlqj.github.io/pickle-app-docs/s/pii-pseudonymizer.md
 meta_key: pickle_meta_doc
 prompt_count: 0
 storage_key_count: 0
 storage_keys: []
-sha256: "95f9688a3b6e92a006b304050fd6267f803ea5ddfadd9a373b64652083326735"
-app_sha256: "95f9688a3b6e92a006b304050fd6267f803ea5ddfadd9a373b64652083326735"
-app_file: "downloads/pii-pseudonymizer-v1.2-store/pii-pseudonymizer.html"
-app_lines: 3420
-app_chars: 157408
-app_bytes: 172331
+sha256: "6716c2e2b06aa38654108c39bedbf767a972b7acd0b291b9c38a38c4ff249a0b"
+app_sha256: "6716c2e2b06aa38654108c39bedbf767a972b7acd0b291b9c38a38c4ff249a0b"
+app_file: "work/pii-pseudonymizer-clean/index.html"
+app_lines: 1775
+app_chars: 73497
+app_bytes: 79253
 ---
 
 ## AI Quick Reference (비서 전용 빠른 참조)
 
 > 앱 페이지를 읽을 수 없는 비서(Pickle)가 스토어 사본의 상태와 이 문서만으로 앱을 즉시 설명·검증하기 위한 사실 요약이다. 홍보 문구·추측 없이 이 문서의 실측값만 옮겼다.
+
+> **현재 등록·스토어 출시 초안 버전은 `v1.2-clean`(클린 재작성판)이다.** 아래 §1~§4와 본문 실측표는 요거(연구소장)가 만든 `v1.2-store`(개인 미니앱 `496f6f98-dd2e-44c0-8004-fbf867e4a69e`, `from_received_file: true` → 스토어 초안 개설 거부) 기준이다. 2026-12-31 이거가 **처음부터 클린 작성**한 `v1.2-clean`이 새 개인 미니앱 `2cf51d11-35c3-49e2-be38-8d13c790c8bf`로 등록됐고 **스토어 출시 초안(미제출)**이 저장돼 있다. v1.2-clean의 사실은 바로 아래 절이 기준이다.
+
+### v1.2-clean — 클린 재작성 스토어 초안판 (2026-12-31 · 현재 등록 버전)
+
+- **정체**: `성명·주소 가명 변환기 v1.2-clean` (`slug: pii-pseudonymizer`) — 외부 제작자 파일을 복사·수정·재포장하지 않고 이거가 처음부터 새로 쓴 단일 HTML. 개인 미니앱 **`2cf51d11-35c3-49e2-be38-8d13c790c8bf`**(`from_received_file` 없음 · `--received` 없음 · `display.url`: `pickle://mini-app?id=2cf51d11-35c3-49e2-be38-8d13c790c8bf` · 아이콘 🛡️ · 탭 목록에 있음).
+- **실측**: `work/pii-pseudonymizer-clean/index.html` · 1,775줄 · 73,497자 · **79,253 bytes** · `sha256 6716c2e2b06aa38654108c39bedbf767a972b7acd0b291b9c38a38c4ff249a0b` (미니앱 등록 바이트와 `mini-app pull` 재확인 일치). 헤더 `h1`은 `성명·주소 가명 변환기 v1.2-clean` · `<title>`은 `성명·주소 가명 변환기`.
+- **정적 가드**: CSP `default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:;` · `<script>` 인라인 1개 · `fetch(`·`XMLHttpRequest`·`WebSocket`·`sendBeacon`·`alert(`·`confirm(`·`prompt(`·`localStorage`·`sessionStorage`·`indexedDB`·`document.cookie`·`eval(` 각 0건 · 외부 URL은 OOXML 네임스페이스 2개(`schemas.openxmlformats.org/spreadsheetml/2006/main`, `…/officeDocument/2006/relationships`) 2개뿐 · 정적 `<a>` 0건 · 저장 키 0개(`storage_key_count: 0`) · `prompt:` 0건(`prompt_count: 0`).
+- **스토어 출시 초안(draft)**: `mini-app store-draft start` 성공 → `name: "성명·주소 가명 변환기"`, `tagline: "외부 AI에 넘기기 전, 엑셀 실명·주소를 가명으로"`, `category: productivity`, `promo_screens` 3컷(1: 첫 화면 / 2: `#btn-demo` 탭 → scroll 1287, `동명이인 의심 3행` 배지 / 3: `#btn-demo`→`#btn-dup-fix`→`#btn-demo-restore` 탭 → scroll 1090, 복원 35/35칸), `example_content: {}`, `scheduled_work: []`. `store.state: "none"`, `in_review: false`, `refused_at_submission: null`, `page.outdated: false` — **미제출**(`submit` 미호출 · 사용자 `Review & submit` 대기 · 심사 전). `published` 아님.
+- **v1.2-store와 다른 점 (같은 가명 변환기지만 별개 구현)**:
+  - **가명 토큰**: 성명 `인물01`, 주소 `주소01`, 생년월일 `생일01`, 전화번호 `전화01`(종류별 일련번호 2자리 zero-pad, 100건부터 3자리 · 같은 원본 값은 행·열이 달라도 같은 토큰). 자연 가명·연도만 유지·마스킹·가상 번호 같은 **옵션 없음**(토큰 단일 방식). 복합 키는 (성명 + 보조열 값) 조합마다 다른 `인물NN`.
+  - **대응표 JSON**: `{ "tool":"pii-pseudonymizer", "version":"1.1", "createdAt":ISO, "keyMode":"name"|"composite", "keyColumn":헤더|null, "mappings":[{ "pseudo", "original", "type": name|address|birth|phone, "key", "keyHint" }] }`(파일명 `가명_대응표_대외비.json`). 복원은 이 형식과 v1 스타일(`mappings`가 `{가명:원본}` dict, `[["가명","원본"]]` 배열, `{from,to}`, 최상위 가명→원본 dict)을 모두 읽는다. v1.2-store 대응표(`entries[]`·`identityRule`)는 **읽지 않는다**(별개 구현).
+  - **xlsx**: **첫 번째 시트만** 변환. 바뀐 셀은 `t="inlineStr"` 값으로 치환(`s` 스타일·`<f>` 수식·병합·열 너비·행 높이·틀 고정·`styles.xml` 그대로). 수식 셀은 건드리지 않고 개수를 안내. 생년월일 serial(1000~60000)은 `YYYY-MM-DD`로 정규화, 숫자 전화번호 `10…`은 `010…`으로 복원. **치환 뒤 쓰지 않는 `sharedStrings`(`<si>`/`<t>`) 항목 텍스트를 비워 원본 흔적을 지운다**(다른 시트가 쓰는 공유 문자열은 보존). 내려받는 파일명 `가명결과.xlsx`. `.xls`·암호화·ZIP64 미지원, 브라우저에 `CompressionStream/DecompressionStream('deflate-raw')`이 없으면 CSV 안내.
+  - **CSV/TSV**: UTF-8(fatal) 실패 시 EUC-KR. 쉼표 구분은 2줄 이상·열 수 일관(≥70%)일 때만 표로 인식(아니면 텍스트 모드). 머리글은 키워드로 판별하고 없으면 `열 A…`로 만든다. 결과 내려받기 `가명결과.csv`(UTF-8 BOM·CRLF)·`.tsv`·`.txt`·복사.
+  - **텍스트 모드**: 전화번호(`0…`)·생년월일(1900~2015년 날짜) 패턴만 토큰화 — 성명·주소는 열이 있는 표로 넣어야 한다. 동명이인 판별 없음.
+  - **동명이인**: 성명 단독 = 같은 이름이 2행 이상이면 그 이름의 모든 행을 `동명이인 의심 N행`으로. 성명 + 보조열(생년월일·전화번호·주소 열 중 하나 선택) = (성명+보조값)이 같으면 같은 사람, 다르면 다른 가명으로 분리; 같은 이름인데 보조값이 빈칸인 행은 `판별 불가` 의심으로 셈. 배너 안 원클릭 버튼 `#btn-dup-fix`(`성명 + {보조열} 복합 키로 바꾸기`).
+  - **가상 체험 6행**(헤더 포함 7줄 × 5열: 성명·생년월일·전화번호·주소·요청사항): `가상하람` 3행(1985-03-12 2행 = 같은 사람·같은 주소/전화, 1990-07-25 1행 = 다른 사람) · `가상나리` · `가상도윤` · `가상서아`. 성명 단독: 변환 24칸 · 고유 가명 19개 · 동명이인 의심 3행 → 복합 키(생년월일): 고유 20개 · `1명 추가 분리` · 의심 0행 → 복원 24건 · 미매칭 0건 · 대응표 미사용 0건 · **원본 일치 35/35칸**(원래 TSV와 문자열 완전 일치). 버튼 `#btn-demo`, `#btn-dup-fix`, `#btn-demo-restore`.
+  - **오프라인 HTML 다운로드(`#btn-self`)**: 초기 로드 시점 `'<!DOCTYPE html>\n' + document.documentElement.outerHTML` 스냅샷(SELF_HTML) → Blob + `<a download="pii-pseudonymizer.html">`. 스냅샷 79,334 B(빌드 79,253 B 대비 +81 B, 차이는 `</script>` 뒤 줄바꿈 직렬화 차이) · 재오픈 오류 0 · 스냅샷에서 다시 내려받으면 **byte 동일(고정점)**.
+  - **복사**: `navigator.clipboard.writeText`(가능할 때) → 미지원/거부 시 `textarea` + `document.execCommand('copy')` → 그것도 실패하면 선택 가능한 텍스트 상자(수동 복사 안내). 미니앱 create/update 결과에 `clipboard_blocked` 경고가 붙지만 폽백이 있어 동작한다.
+  - **검증(이거 실측, Playwright Chromium 160 헤드리스 `file://`, `work/pii-pseudonymizer-clean-verify/test_all.py`)**: **161/161 PASS** — 정적 가드 · 390px 데모 플로우 · 오프라인 다운로드/재오픈/고정점 · CSV UTF-8·EUC-KR·TSV · XLSX(openpyxl 재검증: 시트명·병합 `A1:G1`·헤더 굵기/채우기·열 너비·행 높이·틀 고정 `A3`·`=LEN(B3)`/`=COUNTA(B3:B8)` 수식 보존 · `zipfile.testzip()` None · 모든 XML well-formed · `sharedStrings`·시트 등 zip 내부 원본 PII 0건) · sharedStrings 방식(Excel 형식) 파일 · 멀티시트(둘째 시트 원문 보존) · v1 dict/배열 대응표 호환 · 미매칭·미사용 집계(`인물09`·`인물010` 경계) · 텍스트 모드 · 클립보드 폽백 · 390/1280 레이아웃(가로 스크롤 0, 보이는 컨트롤 전부 ≥44px) · CSP 차단(로컬 서버 연결 0건). 콘솔·페이지 에러 0 · 외부 요청 0건.
+  - **한계**: 실제 Microsoft Excel·한컴 한셀에서 열어 보는 검증은 미실시(openpyxl·XML·zip까지). 여러 시트 파일은 첫 번째 시트만 변환하고 다른 시트 원본은 그대로 남는다. `.xls`·암호화·ZIP64 미지원. 텍스트 모드에는 동명이인 판별 없음. 브라우저 확장·공용 PC는 보호 범위 밖. 대응표 JSON에는 원본이 들어 있으니 외부 AI·공유 드라이브·메일 금지.
+  - **같은 계정의 다른 PII 앱**: 기존 `--received` 앱 `496f6f98-dd2e-44c0-8004-fbf867e4a69e`(v1.2-store, `from_received_file: true`)는 사용자 지시 없이 삭제하지 않고 그대로 두었다. 탭 목록 19/20(새 앱 포함 · 정원 20 중 1자리 남음).
 
 ### 1. 앱 한 줄 정체
 
@@ -215,6 +238,13 @@ app_bytes: 172331
 
 ## Changelog
 
+### v1.2-clean — 2026-12-31 · 클린 작성 스토어 출시 초안판 (현재 등록 버전)
+- 요거의 v1.2-store 코드를 복사·수정·재포장하지 않고 이거가 처음부터 새로 작성한 단일 HTML. 새 개인 미니앱 `2cf51d11-35c3-49e2-be38-8d13c790c8bf`(`from_received_file` 없음)로 등록 → `mini-app store-draft start` 성공 → 스토어 출시 초안 저장(미제출, 사용자 `Review & submit` 대기).
+- 79,253 B · 1,775줄 · 73,497자 · `sha256 6716c2e2…9a0b` · 저장 키 0 · `prompt:` 0 · 외부 요청 0 · CSP `default-src 'none'`.
+- 가명 토큰(`인물01`/`주소01`/`생일01`/`전화01`) · 대응표 `mappings[]` 스키마 · 첫 시트만 xlsx 변환 + 치환 후 `sharedStrings` 원본 흔적 제거 · 텍스트 모드는 전화·생년월일 패턴만 · 가상 체험 6행 35/35칸 복원.
+- 검증 161/161 PASS (Playwright 헤드리스 · openpyxl 재검증 · sharedStrings/멀티시트 · CSP 차단 포함).
+- 스토어 초안: name "성명·주소 가명 변환기" · tagline "외부 AI에 넘기기 전, 엑셀 실명·주소를 가명으로" · category `productivity` · promo 3컷 · `example_content: {}` · `store.state: none`(미제출·미심사).
+
 ### v1.2-store — 2026-12-31 · 스토어 출시용 미니앱판
 - 상단 액션 바 추가: **`💾 오프라인용 HTML 다운로드`**(초기 깨끗한 `SELF_HTML` 스냅샷 다운로드) + 첫 화면 안내 문구 + **`✨ 가상 명단으로 체험하기`**.
 - **`✨ 가상 명단으로 체험하기`**: 100% 가상 6행 명단 로드 → `동명이인 의심 3행` 경고 → 원클릭 `성명 + 생년월일 복합 키로 바꾸기`(분리 1명·의심 0) → `🔁 가명 결과를 원본으로 복원해 보기` → 복원 42/42칸 100% 일치.
@@ -233,3 +263,4 @@ app_bytes: 172331
 
 ### 이 문서
 - 2026-12-31 — 최초 작성 (`pickle-app-doc/1` · GitHub Pages 게시 · `store_status: draft` · 스토어 초안 개설 거부 `code: received`)
+- 2026-12-31 — v1.2-clean 절·frontmatter 갱신 (현재 등록 버전 = 클린 재작성 `v1.2-clean` · 새 미니앱 `2cf51d11-…` · 스토어 출시 초안 작성·저장 완료, 미제출)

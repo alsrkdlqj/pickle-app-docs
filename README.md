@@ -62,18 +62,18 @@ pickle-app-docs-poc/                 # → 저장소 alsrkdlqj/pickle-app-docs �
 - 앱 데이터 키 9개(`trip_sample_chk_*` 7 + `trip_sample_route` + `trip_template_spec_v1`) + 표준 키 `pickle_meta_doc`. 첫 H2 `AI Quick Reference (비서 전용 빠른 참조)` 포함. 고정 H2 6개(`AI Quick Reference` → `Purpose & Non-Goals` / `Storage Keys & Schema` / `prompt: Contracts` / `Operating Rules` / `Changelog`) 유지.
 - 요약·가는길·식사·일정·오는길 5탭 예시(가상)로 하루 동선을 보여 주고, 버튼 한 번으로 내 일정에 맞는 전용 동선 미니앱을 새로 뽑아 쓰는 읽기 전용 템플릿(피클 쓰기 키 없음).
 
-### `s/pii-pseudonymizer.md` — `성명·주소 가명 변환기 v1.2-store` (2026-12-31 추가)
-- Frontmatter: `slug: pii-pseudonymizer`, `version: "1.2-store"`, `store_status: draft`, `prompt_count: 0`, `storage_key_count: 0`, `sha256: 95f9688a…6735`(앱 본체 `172,331 B` · 3,420줄), `docs_url: https://alsrkdlqj.github.io/pickle-app-docs/s/pii-pseudonymizer.md`.
+### `s/pii-pseudonymizer.md` — `성명·주소 가명 변환기 v1.2-clean` (2026-12-31 추가)
+- Frontmatter: `slug: pii-pseudonymizer`, `version: "1.2-clean"`, `store_status: draft`, `prompt_count: 0`, `storage_key_count: 0`, `sha256: 6716c2e2…9a0b`(앱 본체 `79,253 B` · 1,775줄), `store_app_id: 2cf51d11-35c3-49e2-be38-8d13c790c8bf`, `docs_url: https://alsrkdlqj.github.io/pickle-app-docs/s/pii-pseudonymizer.md`.
 - 앱 데이터 키 **0개**(`localStorage`·`sessionStorage`·`indexedDB`·쿠키 미사용) · `prompt:` **0건** · `pickle_meta_doc` seed 없음 · 표준 스니펫 미적용. 첫 H2 `AI Quick Reference (비서 전용 빠른 참조)` 포함. 고정 H2 6개(`AI Quick Reference` → `Purpose & Non-Goals` / `Storage Keys & Schema` / `prompt: Contracts` / `Operating Rules` / `Changelog`) 유지.
 - 엑셀(`.xlsx`)·CSV·TSV·텍스트의 성명·주소·생년월일·전화번호를 100% 오프라인에서 가명으로 바꾸고 대응표 JSON으로 원본 그대로 되돌리는 단일 HTML 도구. v1.2-store 신규 `💾 오프라인용 HTML 다운로드`·`✨ 가상 명단으로 체험하기`.
-- 스토어 상태: `draft` — 2026-12-31 개인 미니앱 등록. 외부 제작자(요거) 파일에서 시작한 미니앱(`from_received_file: true`)이라 `mini-app store-draft start`가 `code: received`로 거부돼 스토어 초안은 아직 없다(미제출·미심사).
+- 스토어 상태: `draft` — 2026-12-31 클린 재작성 `v1.2-clean`을 새 개인 미니앱 `2cf51d11-35c3-49e2-be38-8d13c790c8bf`(`from_received_file` 없음)로 등록하고 `mini-app store-draft start` 성공 → 출시 초안(name·tagline·category `productivity`·promo 3컷·`example_content {}`) 저장 완료. **미제출**(`store.state: none` · 사용자 `Review & submit` 대기 · 미심사). 기존 `--received` 앱 `496f6f98-…`(v1.2-store)는 초안 거부(`code: received`)로 삭제하지 않고 유지.
 
 ### `manifest.json` — 루트 인덱스 예시
 - `schema_version: 1`, `base_url: https://alsrkdlqj.github.io`, `docs_base_url: https://alsrkdlqj.github.io/pickle-app-docs`, `repo`, `docs_path_pattern: s/{slug}.md`, `meta_doc_key: pickle_meta_doc`, `updated_at: 2026-12-31`, `apps[]`.
 - `apps[0]`(`onewon`): `slug`, `title`, `subtitle`, `version: 1.3`, `path: s/onewon.md`, `url`, `sha256`(= **`s/onewon.md` 파일의 실제 해시** `a336791f…289d`), `app_sha256`(= 출시 클린 빌드 해시 `f506f1a0…b641`), `summary_1line`, `storage_key_count: 29`(+ `storage_key_note`: `example-content.json` 최상위 30키 = `gb_v1_*` 29 + `pickle_meta_doc` 1), `prompt_count: 6`, `status: published`, `status_note`(v1.3 2026-12-27 16:35:59 스토어 정식 출시(published, 새 클린 앱 718d8ac4-e2ed-4acd-86cc-fecbc1526741 · 기존 v1.2 앱 4138a456 스토어 내림)), `updated_at`.
 - `apps[1]`(`dca-simulator`): `version: 1.3.0`, `path: s/dca-simulator.md`, `sha256: 7eb0c444…b457`, `app_sha256: 13fb8198…5e86`, `storage_key_count: 3`, `prompt_count: 3`, `status: published`.
 - `apps[2]`(`trip-maker`): `version: 1.0`, `path: s/trip-maker.md`, `sha256: 826a6283…4567`, `app_sha256: 7d1eab93…7c26`, `storage_key_count: 9`, `prompt_count: 6`, `status: published`, `status_note: v1.0 2026-12-27 16:19:01 KST 스토어 정식 출시(published, 클린 앱 dd4ba4d4-de4a-4e7b-b69e-dfab27d9732c · 80,232 B · 수신 원본 e166ef41에 2행 주석 1줄 추가)`.
-- `apps[3]`(`pii-pseudonymizer`): `version: 1.2-store`, `path: s/pii-pseudonymizer.md`, `sha256: 3b84c1d7…c01d`, `app_sha256: 95f9688a…6735`, `storage_key_count: 0`, `prompt_count: 0`, `status: draft`, `status_note: v1.2-store 2026-12-31 개인 미니앱 등록 · 스토어 초안 미개설(from_received_file:true 로 store-draft start 거부 code: received) · 스토어 미제출`.
+- `apps[3]`(`pii-pseudonymizer`): `version: 1.2-clean`, `path: s/pii-pseudonymizer.md`, `sha256: 159119cd…a59c`, `app_sha256: 6716c2e2…9a0b`, `storage_key_count: 0`, `prompt_count: 0`, `status: draft`, `status_note: v1.2-clean 2026-12-31 클린 작성 · 새 개인 미니앱 2cf51d11-… 등록 · 스토어 출시 초안 저장 완료(미제출) · 기존 v1.2-store(496f6f98 · received) 유지`.
 - `sha256`는 `path`/`url`이 가리키는 **문서 파일**의 해시, 앱 본체 해시는 `app_sha256`이다(문서 frontmatter의 `sha256`은 앱 본체 해시 — 서로 역할이 다름).
 
 ### `snippet.html` — 표준 HTML 2중 결합 스니펫 (값 채움: onewon)
